@@ -2,7 +2,7 @@
 
 :root {
   --background: #f8fafc;
-  --foreground: #0f172a;
+  --foreground: #1f1b3a;
   --surface: #ffffff;
   --surface-muted: #f1f5f9;
   --border: #e2e8f0;
@@ -10,6 +10,8 @@
   --primary-hover: #4338ca;
   --primary-foreground: #ffffff;
   --primary-soft: #eef2ff;
+  --violet: #6c4df6;
+  --accent: #ff5c93;
   --success: #16a34a;
   --success-soft: #dcfce7;
   --warning: #d97706;
@@ -29,6 +31,8 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-violet: var(--violet);
+  --color-accent: var(--accent);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
@@ -37,6 +41,17 @@
   --color-danger-soft: var(--danger-soft);
   --color-muted: var(--muted);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fredoka), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -45,4 +60,11 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
 }

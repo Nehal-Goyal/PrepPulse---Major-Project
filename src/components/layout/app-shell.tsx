@@ -15,10 +15,10 @@ import {
   LogOut,
   Menu,
   X,
-  GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/logo";
 
 interface NavItem {
   label: string;
@@ -55,12 +55,12 @@ export function AppShell({ user, children }: AppShellProps) {
     <div className="min-h-screen bg-background md:flex">
       {/* Desktop Left Sidebar */}
       <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:border-border md:bg-surface">
-        <div className="flex h-16 items-center gap-2 border-b border-border px-6">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="h-5 w-5" />
-          </div>
-          <Link href="/dashboard" className="text-lg font-semibold text-foreground">
-            Prepulse
+        <div className="flex h-16 items-center border-b border-border px-6">
+          <Link
+            href="/dashboard"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+          >
+            <Logo size="sm" />
           </Link>
         </div>
 
@@ -121,11 +121,11 @@ export function AppShell({ user, children }: AppShellProps) {
       {/* Mobile Top Navbar */}
       <header className="sticky top-0 z-40 border-b border-border bg-surface md:hidden">
         <div className="flex h-16 items-center justify-between px-4">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <GraduationCap className="h-5 w-5" />
-            </div>
-            <span className="text-lg font-semibold text-foreground">Prepulse</span>
+          <Link
+            href="/dashboard"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+          >
+            <Logo size="sm" />
           </Link>
           <button
             type="button"

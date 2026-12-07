@@ -4,26 +4,70 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { GraduationCap } from "lucide-react";
+import { Check, Circle } from "lucide-react";
+import { PublicLayout } from "@/components/layout/public-layout";
+import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
+import { validatePassword, type PasswordStrengthLabel } from "@/lib/auth/password";
+import { cn } from "@/lib/utils";
+
+const strengthStyles: Record<
+  PasswordStrengthLabel,
+  { barWidth: string; barColor: string; textColor: string }
+> = {
+  Weak: { barWidth: "w-1/4", barColor: "bg-danger", textColor: "text-danger" },
+  Fair: { barWidth: "w-2/4", barColor: "bg-warning", textColor: "text-warning" },
+  Good: { barWidth: "w-3/4", barColor: "bg-primary", textColor: "text-primary" },
+  Strong: { barWidth: "w-full", barColor: "bg-success", textColor: "text-success" },
+};
 
 export default function SignupPage() {
   const router = useRouter();
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
-  const [error, setError] = React.useState<string | null>(null);
+  const [confirmPassword, setConfirmPassword] = React.useState("");
+  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+  const [formError, setFormError] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
+
+  const passwordCheck = React.useMemo(
+    () => validatePassword(password, { email, name }),
+    [password, email, name]
+  );
+
+  const passwordsMatch =
+    confirmPassword.length > 0 && password === confirmPassword;
+  const canSubmit = passwordCheck.isValid && passwordsMatch && !loading;
+
+  const strengthStyle = strengthStyles[passwordCheck.strength];
+
+  const checklist = [
+    { label: "8 to 64 characters", met: passwordCheck.rules.minLength && passwordCheck.rules.maxLength },
+    { label: "Uppercase & lowercase letters", met: passwordCheck.rules.uppercase && passwordCheck.rules.lowercase },
+    { label: "At least one number", met: passwordCheck.rules.number },
+    { label: "At least one special character", met: passwordCheck.rules.special },
+    { label: "No spaces", met: passwordCheck.rules.noSpaces },
+    { label: "Does not include your name or email", met: passwordCheck.rules.noPersonalInfo },
+    { label: "Not a common password", met: passwordCheck.rules.notCommon },
+  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
+    setFormError(null);
+    setFieldErrors({});
 
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
+    if (!passwordCheck.isValid) {
+      setFieldErrors({ password: passwordCheck.errors[0] ?? "Invalid password." });
+      return;
+    }
+
+    if (!passwordsMatch) {
+      setFieldErrors({ confirmPassword: "Passwords do not match." });
       return;
     }
 
@@ -38,7 +82,11 @@ export default function SignupPage() {
 
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Unable to create account.");
+        if (data.fieldErrors && typeof data.fieldErrors === "object") {
+          setFieldErrors(data.fieldErrors);
+        } else {
+          setFormError(data.error || "Unable to create account.");
+        }
         setLoading(false);
         return;
       }
@@ -57,95 +105,176 @@ export default function SignupPage() {
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setError("Something went wrong. Please try again.");
+      setFormError("Something went wrong. Please try again.");
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
-      <div className="w-full max-w-md space-y-6">
-        <div className="flex justify-center">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold text-foreground">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <GraduationCap className="h-5 w-5" />
-            </span>
-            <span>Prepulse</span>
-          </Link>
-        </div>
+    <PublicLayout>
+      <div className="flex items-center justify-center px-4 py-12 sm:py-16">
+        <div className="w-full max-w-md space-y-6">
+          <div className="flex justify-center">
+            <Logo size="lg" />
+          </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Create your Prepulse account</CardTitle>
-            <CardDescription>
-              Start verifying your resume claims and organizing your project evidence.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {error && (
-                <div
-                  role="alert"
-                  className="rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
-                >
-                  {error}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-xl">Create your Prepulse account</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {formError && (
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
+                  >
+                    {formError}
+                  </div>
+                )}
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="name">Full name</Label>
+                  <Input
+                    id="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your full name"
+                    className="h-11"
+                    aria-invalid={Boolean(fieldErrors.name)}
+                  />
+                  {fieldErrors.name && (
+                    <p className="text-xs text-danger" role="alert">
+                      {fieldErrors.name}
+                    </p>
+                  )}
                 </div>
-              )}
 
-              <div className="space-y-1.5">
-                <Label htmlFor="name">Full name</Label>
-                <Input
-                  id="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Aarav Sharma"
-                />
-              </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@college.edu"
+                    className="h-11"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                  />
+                  {fieldErrors.email && (
+                    <p className="text-xs text-danger" role="alert">
+                      {fieldErrors.email}
+                    </p>
+                  )}
+                </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@college.edu"
-                />
-              </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Password</Label>
+                  <PasswordInput
+                    id="password"
+                    autoComplete="new-password"
+                    required
+                    maxLength={64}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    aria-invalid={Boolean(fieldErrors.password)}
+                  />
+                  {fieldErrors.password && (
+                    <p className="text-xs text-danger" role="alert">
+                      {fieldErrors.password}
+                    </p>
+                  )}
 
-              <div className="space-y-1.5">
-                <Label htmlFor="password">Password (min 8 characters)</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  autoComplete="new-password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                />
-              </div>
+                  {/* Strength Meter */}
+                  <div className="space-y-1.5 pt-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-muted">Password strength</span>
+                      <span className={cn("font-semibold", strengthStyle.textColor)}>
+                        {password.length === 0 ? "Weak" : passwordCheck.strength}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted">
+                      <div
+                        className={cn(
+                          "h-full transition-all duration-200",
+                          password.length === 0 ? "w-0" : strengthStyle.barWidth,
+                          strengthStyle.barColor
+                        )}
+                      />
+                    </div>
+                  </div>
 
-              <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? "Creating account..." : "Create account"}
-              </Button>
-            </form>
+                  {/* Live Rule Checklist */}
+                  <ul className="space-y-1 pt-1 text-xs" aria-label="Password requirements">
+                    {checklist.map((item) => (
+                      <li
+                        key={item.label}
+                        className={cn(
+                          "flex items-center gap-1.5",
+                          item.met ? "text-success" : "text-muted"
+                        )}
+                      >
+                        {item.met ? (
+                          <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <Circle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        )}
+                        <span>{item.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-            <p className="mt-4 text-center text-sm text-muted">
-              Already have an account?{" "}
-              <Link href="/login" className="font-medium text-primary hover:underline">
-                Log in
-              </Link>
-            </p>
-          </CardContent>
-        </Card>
+                <div className="space-y-1.5">
+                  <Label htmlFor="confirmPassword">Confirm password</Label>
+                  <PasswordInput
+                    id="confirmPassword"
+                    autoComplete="new-password"
+                    required
+                    maxLength={64}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="••••••••"
+                    aria-invalid={Boolean(fieldErrors.confirmPassword)}
+                  />
+                  {fieldErrors.confirmPassword && (
+                    <p className="text-xs text-danger" role="alert">
+                      {fieldErrors.confirmPassword}
+                    </p>
+                  )}
+                  {confirmPassword.length > 0 && (
+                    <p
+                      className={cn(
+                        "text-xs font-medium",
+                        passwordsMatch ? "text-success" : "text-danger"
+                      )}
+                    >
+                      {passwordsMatch ? "Passwords match" : "Passwords do not match"}
+                    </p>
+                  )}
+                </div>
+
+                <Button type="submit" className="min-h-[44px] w-full" disabled={!canSubmit}>
+                  {loading ? "Creating account..." : "Create account"}
+                </Button>
+              </form>
+
+              <p className="mt-4 text-center text-sm text-muted">
+                Already have an account?{" "}
+                <Link href="/login" className="font-medium text-primary hover:underline">
+                  Log in
+                </Link>
+              </p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
-    </div>
+    </PublicLayout>
   );
 }

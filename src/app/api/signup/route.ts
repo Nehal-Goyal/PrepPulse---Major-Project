@@ -2,12 +2,27 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { validatePassword } from "@/lib/auth/password";
 
-const signupSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
-  email: z.string().trim().email("Enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters").max(128),
-});
+const signupSchema = z
+  .object({
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
+    email: z.string().trim().email("Enter a valid email address"),
+    password: z.string().min(1, "Password is required").max(64, "Password must be 64 characters or fewer"),
+  })
+  .superRefine((data, ctx) => {
+    const check = validatePassword(data.password, {
+      email: data.email,
+      name: data.name,
+    });
+    if (!check.isValid) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["password"],
+        message: check.errors[0] ?? "Password does not meet security requirements.",
+      });
+    }
+  });
 
 export async function POST(request: Request) {
   try {
@@ -15,8 +30,18 @@ export async function POST(request: Request) {
     const parsed = signupSchema.safeParse(body);
 
     if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const key = String(issue.path[0] ?? "form");
+        if (!fieldErrors[key]) {
+          fieldErrors[key] = issue.message;
+        }
+      }
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message ?? "Invalid input" },
+        {
+          error: parsed.error.issues[0]?.message ?? "Invalid input",
+          fieldErrors,
+        },
         { status: 400 }
       );
     }
@@ -26,7 +51,10 @@ export async function POST(request: Request) {
 
     if (existing) {
       return NextResponse.json(
-        { error: "An account with this email already exists." },
+        {
+          error: "An account with this email already exists.",
+          fieldErrors: { email: "An account with this email already exists." },
+        },
         { status: 409 }
       );
     }

@@ -23,7 +23,7 @@ export const authConfig = {
     },
     authorized({ auth, request }) {
       const { pathname } = request.nextUrl;
-      const publicPaths = ["/", "/login", "/signup"];
+      const publicPaths = ["/", "/about", "/contact", "/privacy", "/login", "/signup"];
       const isPublic =
         publicPaths.includes(pathname) ||
         pathname.startsWith("/api/auth") ||

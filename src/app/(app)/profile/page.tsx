@@ -4,8 +4,8 @@ import {
   Calendar,
   ExternalLink,
   FileText,
-  GraduationCap,
   Link2,
+  School,
 } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -110,7 +110,7 @@ export default async function ProfilePage() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-sm text-muted">
                   {user.college && (
                     <span className="inline-flex items-center gap-1.5">
-                      <GraduationCap className="h-4 w-4 text-primary" />
+                      <School className="h-4 w-4 text-primary" />
                       {user.college}
                     </span>
                   )}
