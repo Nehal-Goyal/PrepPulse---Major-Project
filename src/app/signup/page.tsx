@@ -70,13 +70,13 @@ export default function SignupPage() {
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span>PrepPilot</span>
+            <span>Prepulse</span>
           </Link>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Create your PrepPilot account</CardTitle>
+            <CardTitle>Create your Prepulse account</CardTitle>
             <CardDescription>
               Start verifying your resume claims and organizing your project evidence.
             </CardDescription>

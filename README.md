@@ -43,7 +43,15 @@ PrepPilot closes the gap between what a resume **claims** and what a student can
 
    *(Or `npx prisma migrate dev` during development if you want Prisma to create/apply migrations against your dev database.)*
 
-4. **Start the development server**
+4. **Seed skills and demo data (safe to run multiple times)**
+
+   ```bash
+   npx prisma db seed
+   ```
+
+   This loads ~200 student skills from `data/skills.json` into the `Skill` table and creates a demo account (`demo@prepulse.dev` / `Demo@1234`) with 5 sample experiences.
+
+5. **Start the development server**
 
    ```bash
    npm run dev

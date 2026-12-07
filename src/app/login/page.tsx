@@ -51,13 +51,13 @@ export default function LoginPage() {
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span>PrepPilot</span>
+            <span>Prepulse</span>
           </Link>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Log in to PrepPilot</CardTitle>
+            <CardTitle>Log in to Prepulse</CardTitle>
             <CardDescription>
               Enter your email and password to access your dashboard.
             </CardDescription>

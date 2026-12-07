@@ -60,7 +60,7 @@ export function AppShell({ user, children }: AppShellProps) {
             <GraduationCap className="h-5 w-5" />
           </div>
           <Link href="/dashboard" className="text-lg font-semibold text-foreground">
-            PrepPilot
+            Prepulse
           </Link>
         </div>
 
@@ -125,7 +125,7 @@ export function AppShell({ user, children }: AppShellProps) {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <GraduationCap className="h-5 w-5" />
             </div>
-            <span className="text-lg font-semibold text-foreground">PrepPilot</span>
+            <span className="text-lg font-semibold text-foreground">Prepulse</span>
           </Link>
           <button
             type="button"

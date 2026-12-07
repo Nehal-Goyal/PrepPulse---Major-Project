@@ -66,3 +66,63 @@ export async function deleteUserStorageFiles(fileUrlsOrPaths: string[]): Promise
     throw new Error(`Failed to remove user files from Supabase Storage: ${error.message}`);
   }
 }
+
+/**
+ * Uploads a buffer to the private Supabase Storage bucket at the given key.
+ */
+export async function uploadUserStorageFile(
+  storagePath: string,
+  bytes: Buffer,
+  contentType: string
+): Promise<string> {
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    throw new Error(
+      "Supabase Storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY."
+    );
+  }
+
+  const bucket = getStorageBucket();
+  const normalizedPath = storagePath.replace(/^\/+/, "");
+
+  const { error } = await supabase.storage.from(bucket).upload(normalizedPath, bytes, {
+    contentType,
+    upsert: false,
+  });
+
+  if (error) {
+    throw new Error(`Failed to upload file to Supabase Storage: ${error.message}`);
+  }
+
+  return normalizedPath;
+}
+
+/**
+ * Creates a short-lived signed URL for a private file in Supabase Storage.
+ */
+export async function createSignedStorageUrl(
+  fileUrlOrPath: string,
+  expiresInSeconds = 60
+): Promise<string> {
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    throw new Error(
+      "Supabase Storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY."
+    );
+  }
+
+  const bucket = getStorageBucket();
+  const path = extractStoragePath(fileUrlOrPath, bucket);
+
+  const { data, error } = await supabase.storage
+    .from(bucket)
+    .createSignedUrl(path, expiresInSeconds);
+
+  if (error || !data?.signedUrl) {
+    throw new Error(
+      `Failed to create signed URL: ${error?.message ?? "Unknown storage error"}`
+    );
+  }
+
+  return data.signedUrl;
+}

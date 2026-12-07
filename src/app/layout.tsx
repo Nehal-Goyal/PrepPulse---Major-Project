@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PrepPilot — Prove What Your Resume Claims",
+  title: "Prepulse — Prove What Your Resume Claims",
   description:
-    "PrepPilot closes the gap between what a resume claims and what a student can explain and prove.",
+    "Prepulse closes the gap between what a resume claims and what a student can explain and prove.",
 };
 
 export default function RootLayout({

@@ -21,7 +21,7 @@ export default function LandingPage() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <GraduationCap className="h-5 w-5" />
             </span>
-            <span>PrepPilot</span>
+            <span>Prepulse</span>
           </Link>
           <div className="flex items-center gap-3">
             <Link href="/login">
@@ -46,7 +46,7 @@ export default function LandingPage() {
                 Prove what your resume claims before the interview does.
               </h1>
               <p className="text-base text-muted sm:text-lg max-w-xl">
-                PrepPilot closes the gap between what your resume lists and what you can actually
+                Prepulse closes the gap between what your resume lists and what you can actually
                 explain and back up with evidence—through rule-based skill checks and structured
                 experience logs.
               </p>
@@ -122,7 +122,7 @@ export default function LandingPage() {
                   <CardTitle>Resume Knowledge Check</CardTitle>
                 </CardHeader>
                 <CardContent className="text-sm text-muted">
-                  Upload your PDF or DOCX resume. PrepPilot extracts your claimed skills, projects,
+                  Upload your PDF or DOCX resume. Prepulse extracts your claimed skills, projects,
                   and internships, then quizzes you on what you actually listed.
                 </CardContent>
               </Card>
@@ -200,7 +200,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted sm:flex-row sm:px-6">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-primary" />
-            <span>PrepPilot — Evidence-first interview readiness</span>
+            <span>Prepulse — Evidence-first interview readiness</span>
           </div>
           <p>Rule-based, transparent, and student-owned.</p>
         </div>

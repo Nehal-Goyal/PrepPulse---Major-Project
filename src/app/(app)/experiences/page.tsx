@@ -1,29 +1,56 @@
-import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { ExperiencesClient } from "@/components/experiences/experiences-client";
+import type { ExperienceItem } from "@/components/experiences/types";
 
-export default function ExperiencesPage() {
-  return (
-    <div>
-      <PageHeader
-        title="Experiences"
-        description="Log projects, internships, hackathons, and certifications with verifiable evidence."
-        actionLabel="Go to Dashboard"
-        actionHref="/dashboard"
-      />
-      <Card>
-        <CardHeader>
-          <CardTitle>Experience &amp; Evidence Log</CardTitle>
-          <CardDescription>Structured contributions and proof links or files</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <Badge variant="neutral">Coming in Phase 1</Badge>
-          <p className="text-sm text-muted">
-            Add experiences with your first-person contribution, skills used, and evidence links or
-            private file uploads.
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
+export default async function ExperiencesPage() {
+  const session = await auth();
+  const userId = session?.user?.id;
+
+  if (!userId) {
+    return null;
+  }
+
+  const rows = await prisma.experience.findMany({
+    where: { userId },
+    include: {
+      experienceSkills: {
+        include: { skill: true },
+      },
+      evidence: {
+        orderBy: { createdAt: "desc" },
+      },
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  const initialExperiences: ExperienceItem[] = rows.map((row) => ({
+    id: row.id,
+    type: row.type,
+    title: row.title,
+    organisation: row.organisation,
+    startDate: row.startDate ? row.startDate.toISOString() : null,
+    endDate: row.endDate ? row.endDate.toISOString() : null,
+    description: row.description,
+    contribution: row.contribution,
+    outcome: row.outcome,
+    createdAt: row.createdAt.toISOString(),
+    experienceSkills: row.experienceSkills.map((es) => ({
+      skill: {
+        id: es.skill.id,
+        name: es.skill.name,
+        category: es.skill.category,
+      },
+    })),
+    evidence: row.evidence.map((ev) => ({
+      id: ev.id,
+      experienceId: ev.experienceId,
+      kind: ev.kind,
+      label: ev.label,
+      url: ev.url,
+      createdAt: ev.createdAt.toISOString(),
+    })),
+  }));
+
+  return <ExperiencesClient initialExperiences={initialExperiences} />;
 }
