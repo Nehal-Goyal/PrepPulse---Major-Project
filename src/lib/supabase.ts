@@ -16,8 +16,12 @@ export function getSupabaseAdmin() {
   });
 }
 
-export function getStorageBucket(): string {
-  return process.env.SUPABASE_STORAGE_BUCKET || "preppilot-files";
+export function getEvidenceBucket(): string {
+  return process.env.SUPABASE_EVIDENCE_BUCKET || "resume_evidences";
+}
+
+export function getResumeBucket(): string {
+  return process.env.SUPABASE_RESUME_BUCKET || "preppilot-files";
 }
 
 /**
@@ -42,19 +46,20 @@ export function extractStoragePath(fileUrlOrPath: string, bucket: string): strin
 }
 
 /**
- * Deletes a list of file paths from the private Supabase Storage bucket.
+ * Deletes a list of file paths from a private Supabase Storage bucket.
  * Silently no-ops if the list is empty; throws if Supabase deletion fails.
  */
-export async function deleteUserStorageFiles(fileUrlsOrPaths: string[]): Promise<void> {
+export async function deleteUserStorageFiles(
+  fileUrlsOrPaths: string[],
+  bucket: string = getEvidenceBucket()
+): Promise<void> {
   if (fileUrlsOrPaths.length === 0) return;
 
   const supabase = getSupabaseAdmin();
   if (!supabase) {
-    // Storage env vars not configured yet (e.g., Phase 0 local test without storage)
     return;
   }
 
-  const bucket = getStorageBucket();
   const paths = fileUrlsOrPaths
     .map((item) => extractStoragePath(item, bucket))
     .filter((p) => p.length > 0);
@@ -68,12 +73,13 @@ export async function deleteUserStorageFiles(fileUrlsOrPaths: string[]): Promise
 }
 
 /**
- * Uploads a buffer to the private Supabase Storage bucket at the given key.
+ * Uploads a buffer to a private Supabase Storage bucket at the given key.
  */
 export async function uploadUserStorageFile(
   storagePath: string,
   bytes: Buffer,
-  contentType: string
+  contentType: string,
+  bucket: string = getEvidenceBucket()
 ): Promise<string> {
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -82,7 +88,6 @@ export async function uploadUserStorageFile(
     );
   }
 
-  const bucket = getStorageBucket();
   const normalizedPath = storagePath.replace(/^\/+/, "");
 
   const { error } = await supabase.storage.from(bucket).upload(normalizedPath, bytes, {
@@ -98,11 +103,12 @@ export async function uploadUserStorageFile(
 }
 
 /**
- * Creates a short-lived signed URL for a private file in Supabase Storage.
+ * Creates a short-lived signed URL for a private file in a Supabase Storage bucket.
  */
 export async function createSignedStorageUrl(
   fileUrlOrPath: string,
-  expiresInSeconds = 60
+  expiresInSeconds = 60,
+  bucket: string = getEvidenceBucket()
 ): Promise<string> {
   const supabase = getSupabaseAdmin();
   if (!supabase) {
@@ -111,7 +117,6 @@ export async function createSignedStorageUrl(
     );
   }
 
-  const bucket = getStorageBucket();
   const path = extractStoragePath(fileUrlOrPath, bucket);
 
   const { data, error } = await supabase.storage

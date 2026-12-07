@@ -33,7 +33,8 @@ PrepPilot closes the gap between what a resume **claims** and what a student can
    - `AUTH_URL` — `http://localhost:3000` locally, or your Vercel URL in production
    - `SUPABASE_URL` — Your Supabase project URL
    - `SUPABASE_SERVICE_ROLE_KEY` — Server-only Supabase service role key (never prefix with `NEXT_PUBLIC_`)
-   - `SUPABASE_STORAGE_BUCKET` — Private bucket name (e.g., `preppilot-files`)
+   - `SUPABASE_EVIDENCE_BUCKET` — Private bucket for evidence files (e.g., `resume_evidences`)
+   - `SUPABASE_RESUME_BUCKET` — Private bucket for resume uploads (e.g., `preppilot-files`)
 
 3. **Run the Prisma migration on Supabase**
 

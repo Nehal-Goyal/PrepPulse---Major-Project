@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { deleteUserStorageFiles } from "@/lib/supabase";
+import {
+  deleteUserStorageFiles,
+  getEvidenceBucket,
+  getResumeBucket,
+} from "@/lib/supabase";
 
 export async function DELETE() {
   try {
@@ -26,12 +30,15 @@ export async function DELETE() {
       }),
     ]);
 
-    const filePaths = [
-      ...resumes.map((r) => r.fileUrl),
-      ...fileEvidence.map((e) => e.url),
-    ].filter((path) => path.length > 0);
+    const resumePaths = resumes.map((r) => r.fileUrl).filter((path) => path.length > 0);
+    const evidencePaths = fileEvidence
+      .map((e) => e.url)
+      .filter((path) => path.length > 0);
 
-    await deleteUserStorageFiles(filePaths);
+    await Promise.all([
+      deleteUserStorageFiles(resumePaths, getResumeBucket()),
+      deleteUserStorageFiles(evidencePaths, getEvidenceBucket()),
+    ]);
 
     await prisma.user.delete({
       where: { id: userId },
