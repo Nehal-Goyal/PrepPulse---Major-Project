@@ -40,9 +40,10 @@ export default function SignupPage() {
     [password, email, name]
   );
 
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
   const passwordsMatch =
     confirmPassword.length > 0 && password === confirmPassword;
-  const canSubmit = passwordCheck.isValid && passwordsMatch && !loading;
+  const canSubmit = isValidEmail && passwordCheck.isValid && passwordsMatch && !loading;
 
   const strengthStyle = strengthStyles[passwordCheck.strength];
 
@@ -60,6 +61,11 @@ export default function SignupPage() {
     e.preventDefault();
     setFormError(null);
     setFieldErrors({});
+
+    if (!isValidEmail) {
+      setFieldErrors({ email: "Enter a valid email address." });
+      return;
+    }
 
     if (!passwordCheck.isValid) {
       setFieldErrors({ password: passwordCheck.errors[0] ?? "Invalid password." });
@@ -84,9 +90,8 @@ export default function SignupPage() {
       if (!res.ok) {
         if (data.fieldErrors && typeof data.fieldErrors === "object") {
           setFieldErrors(data.fieldErrors);
-        } else {
-          setFormError(data.error || "Unable to create account.");
         }
+        setFormError(data.error || "Unable to create account.");
         setLoading(false);
         return;
       }
@@ -120,18 +125,10 @@ export default function SignupPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl">Create your Prepulse account</CardTitle>
+              <CardTitle className="text-xl">Create your PrepPulse account</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
-                {formError && (
-                  <div
-                    role="alert"
-                    className="rounded-lg border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
-                  >
-                    {formError}
-                  </div>
-                )}
 
                 <div className="space-y-1.5">
                   <Label htmlFor="name">Full name</Label>
@@ -166,6 +163,11 @@ export default function SignupPage() {
                     className="h-11"
                     aria-invalid={Boolean(fieldErrors.email)}
                   />
+                  {email.trim().length > 0 && !isValidEmail && !fieldErrors.email && (
+                    <p className="text-xs text-danger">
+                      Enter a valid email address (for example name@example.com).
+                    </p>
+                  )}
                   {fieldErrors.email && (
                     <p className="text-xs text-danger" role="alert">
                       {fieldErrors.email}
@@ -259,6 +261,15 @@ export default function SignupPage() {
                     </p>
                   )}
                 </div>
+
+                {formError && (
+                  <div
+                    role="alert"
+                    className="rounded-lg border border-danger/30 bg-danger-soft px-4 py-2.5 text-sm font-medium text-danger"
+                  >
+                    {formError}
+                  </div>
+                )}
 
                 <Button type="submit" className="min-h-[44px] w-full" disabled={!canSubmit}>
                   {loading ? "Creating account..." : "Create account"}

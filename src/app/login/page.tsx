@@ -55,7 +55,7 @@ export default function LoginPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-xl">Log in to Prepulse</CardTitle>
+              <CardTitle className="text-xl">Log in to PrepPulse</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -100,7 +100,7 @@ export default function LoginPage() {
               </form>
 
               <p className="mt-4 text-center text-sm text-muted">
-                New to Prepulse?{" "}
+                New to PrepPulse?{" "}
                 <Link href="/signup" className="font-medium text-primary hover:underline">
                   Create an account
                 </Link>

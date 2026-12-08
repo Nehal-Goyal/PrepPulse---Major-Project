@@ -1,0 +1,6 @@
+ANANYA SHARMA
+ananya.sharma@college.edu | 9123456789
+
+Full-stack developer experienced with Java, Spring Boot, React.js, MySQL, and Git.
+Built an online bookstore using Java, Spring Boot, and MySQL with JWT authentication.
+Completed an internship working on RESTful APIs and JUnit unit testing.

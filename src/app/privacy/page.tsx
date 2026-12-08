@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Prepulse — Privacy",
+  title: "PrepPulse — Privacy",
   description:
-    "Plain-language summary of what data Prepulse stores, how files stay private, and how you can delete your account and data.",
+    "Plain-language summary of what data PrepPulse stores, how files stay private, and how you can delete your account and data.",
 };
 
 export default function PrivacyPage() {
@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <div className="space-y-3">
           <Badge variant="default">Privacy Summary</Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            How Prepulse handles your data
+            How PrepPulse handles your data
           </h1>
           <p className="text-base text-muted">
             Your resume, experiences, and quiz results belong to you. Here is a plain-language

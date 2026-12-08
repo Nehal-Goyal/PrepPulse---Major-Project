@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1361 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+15 TL
+(Aarav Sharma) Tj T*
+(aarav.sharma@college.edu | +91 98765 43210 | Jaipur, India) Tj T*
+T*
+(EDUCATION) Tj T*
+(B.Tech in Computer Science and Engineering, 2022 - 2026) Tj T*
+T*
+(TECHNICAL SKILLS) Tj T*
+(Languages: Python, TypeScript, JavaScript, Java, SQL) Tj T*
+(Web: ReactJS, Next.js, Node.js, Tailwind CSS, REST APIs, Flask) Tj T*
+(Databases & DevOps: PostgreSQL, MongoDB, Prisma, Docker, Git, GitHub, Linux) Tj T*
+T*
+(PROJECTS) Tj T*
+(Campus Queue & Lab Slot Booking System | Next.js, TypeScript, PostgreSQL) Tj T*
+(- Built conflict-free lab slot reservation APIs with Next.js and Prisma ORM.) Tj T*
+(- Optimized database queries with composite indexes for 180+ student users.) Tj T*
+T*
+(Energy Load Forecaster | Python, Pandas, Scikit-learn, Flask, Docker) Tj T*
+(- Trained a gradient boosting model on hourly meter readings and served predictions via Flask.) Tj T*
+T*
+(INTERNSHIPS) Tj T*
+(Backend Engineering Intern - FinEdge Analytics \(May 2025 - Jul 2025\)) Tj T*
+(- Refactored FastAPI reporting endpoints and wrote Pytest integration suites.) Tj T*
+(- Containerized local microservices with Docker and PostgreSQL.) Tj T*
+T*
+(CERTIFICATIONS) Tj T*
+(- AWS Certified Cloud Practitioner) Tj T*
+(- Postman API Fundamentals Student Expert) Tj T*
+T*
+(ACHIEVEMENTS) Tj T*
+(- Top 5 Finalist at HackNIT 2025 among 64 teams) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001653 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1723
+%%EOF

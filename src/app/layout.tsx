@@ -14,9 +14,9 @@ const fredoka = Fredoka({
 });
 
 export const metadata: Metadata = {
-  title: "Prepulse",
+  title: "PrepPulse",
   description:
-    "Prepulse closes the gap between what a resume claims and what a student can explain and prove.",
+    "PrepPulse closes the gap between what a resume claims and what a student can explain and prove.",
 };
 
 export default function RootLayout({

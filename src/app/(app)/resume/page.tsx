@@ -1,29 +1,39 @@
-import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { ResumeClient, type SerializedResume } from "@/components/resume/resume-client";
 
-export default function ResumePage() {
-  return (
-    <div>
-      <PageHeader
-        title="Resume"
-        description="Upload your PDF or DOCX resume to extract skills, projects, and claims."
-        actionLabel="Go to Dashboard"
-        actionHref="/dashboard"
-      />
-      <Card>
-        <CardHeader>
-          <CardTitle>Resume Upload &amp; Parsing</CardTitle>
-          <CardDescription>Rule-based extraction without runtime AI</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <Badge variant="neutral">Coming in Phase 2</Badge>
-          <p className="text-sm text-muted">
-            You will be able to upload a PDF or DOCX resume (max 4 MB), review extracted claims,
-            and convert projects or internships into documented experiences.
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
+export default async function ResumePage() {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return null;
+
+  const rows = await prisma.resume.findMany({
+    where: { userId },
+    include: {
+      claims: {
+        include: { skill: true },
+        orderBy: { id: "asc" },
+      },
+    },
+    orderBy: { uploadedAt: "desc" },
+  });
+
+  const initialResumes: SerializedResume[] = rows.map((r) => ({
+    id: r.id,
+    fileUrl: r.fileUrl,
+    rawText: r.rawText,
+    status: r.status,
+    uploadedAt: r.uploadedAt.toISOString(),
+    claims: r.claims.map((c) => ({
+      id: c.id,
+      claimType: c.claimType,
+      text: c.text,
+      skillId: c.skillId,
+      skill: c.skill
+        ? { id: c.skill.id, name: c.skill.name, category: c.skill.category }
+        : null,
+    })),
+  }));
+
+  return <ResumeClient initialResumes={initialResumes} />;
 }

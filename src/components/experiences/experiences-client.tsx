@@ -19,12 +19,16 @@ import {
   EXPERIENCE_TYPE_LABELS,
   type ExperienceTypeValue,
 } from "@/lib/validators/experience";
-import { ExperienceFormDialog } from "./experience-form-dialog";
+import {
+  ExperienceFormDialog,
+  type ExperiencePrefill,
+} from "./experience-form-dialog";
 import { EvidenceSection } from "./evidence-section";
 import type { EvidenceItem, ExperienceItem } from "./types";
 
 interface ExperiencesClientProps {
   initialExperiences: ExperienceItem[];
+  initialPrefill?: ExperiencePrefill | null;
 }
 
 function formatDateRange(start: string | null, end: string | null): string | null {
@@ -36,13 +40,19 @@ function formatDateRange(start: string | null, end: string | null): string | nul
   return fmt(end!);
 }
 
-export function ExperiencesClient({ initialExperiences }: ExperiencesClientProps) {
+export function ExperiencesClient({
+  initialExperiences,
+  initialPrefill = null,
+}: ExperiencesClientProps) {
   const [experiences, setExperiences] = React.useState<ExperienceItem[]>(initialExperiences);
   const [typeFilter, setTypeFilter] = React.useState<"ALL" | ExperienceTypeValue>("ALL");
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  const [formOpen, setFormOpen] = React.useState(false);
+  const [formOpen, setFormOpen] = React.useState(() => Boolean(initialPrefill));
   const [editingExp, setEditingExp] = React.useState<ExperienceItem | null>(null);
+  const [activePrefill, setActivePrefill] = React.useState<ExperiencePrefill | null>(
+    () => initialPrefill
+  );
 
   const [deletingExp, setDeletingExp] = React.useState<ExperienceItem | null>(null);
   const [deleteLoading, setDeleteLoading] = React.useState(false);
@@ -59,11 +69,13 @@ export function ExperiencesClient({ initialExperiences }: ExperiencesClientProps
 
   const handleOpenCreate = () => {
     setEditingExp(null);
+    setActivePrefill(null);
     setFormOpen(true);
   };
 
   const handleOpenEdit = (exp: ExperienceItem) => {
     setEditingExp(exp);
+    setActivePrefill(null);
     setFormOpen(true);
   };
 
@@ -309,10 +321,14 @@ export function ExperiencesClient({ initialExperiences }: ExperiencesClientProps
       {/* Create / Edit Modal */}
       {formOpen && (
         <ExperienceFormDialog
-          key={editingExp?.id ?? "new"}
+          key={editingExp?.id ?? (activePrefill ? `prefill-${activePrefill.title}` : "new")}
           open={formOpen}
-          onOpenChange={setFormOpen}
+          onOpenChange={(open) => {
+            setFormOpen(open);
+            if (!open) setActivePrefill(null);
+          }}
           initialExperience={editingExp}
+          prefill={activePrefill}
           onSaved={handleSaved}
         />
       )}

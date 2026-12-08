@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Prepulse — Contact",
+  title: "PrepPulse — Contact",
   description:
-    "Project and team details for Prepulse, built by B.Tech CSE students at JECRC University, Jaipur.",
+    "Project and team details for PrepPulse, built by B.Tech CSE students at JECRC University, Jaipur.",
 };
 
 export default function ContactPage() {
@@ -19,7 +19,7 @@ export default function ContactPage() {
         <div className="space-y-3">
           <Badge variant="default">Contact &amp; Team</Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Get in touch with the Prepulse team
+            Get in touch with the PrepPulse team
           </h1>
           <p className="text-base text-muted">
             Questions, feedback, or project inquiries? Reach out using the details below.

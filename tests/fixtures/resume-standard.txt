@@ -1,0 +1,30 @@
+Priya Nair
+priya.nair@example.edu | +91 98765 43210 | Bengaluru, India
+
+EDUCATION
+B.Tech in Computer Science and Engineering, 2022 - 2026
+
+TECHNICAL SKILLS
+Languages: Python, TypeScript, JavaScript, SQL
+Web: ReactJS, Next.js, Node.js, Tailwind CSS, REST APIs
+Databases & Tools: PostgreSQL, Prisma, Docker, Git, GitHub
+
+ACADEMIC PROJECTS
+Smart Campus Queue System | Next.js, TypeScript, PostgreSQL
+- Built conflict-free lab booking APIs using Next.js and Prisma ORM.
+- Added role-based access control and reduced query time with composite indexes.
+
+Expense Tracker CLI | Python, SQLite
+- Implemented CSV import and monthly spending summaries using Python.
+
+WORK EXPERIENCE
+Backend Engineering Intern - FinEdge Labs (May 2025 - Jul 2025)
+- Refactored FastAPI reporting endpoints and wrote Pytest integration tests.
+- Containerized local services with Docker and PostgreSQL.
+
+CERTIFICATIONS
+- AWS Certified Cloud Practitioner
+- Postman API Fundamentals Student Expert
+
+ACHIEVEMENTS
+- Finalist at HackNIT 2025 among 60 teams

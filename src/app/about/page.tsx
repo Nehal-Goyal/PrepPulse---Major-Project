@@ -7,9 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Prepulse — About",
+  title: "PrepPulse — About",
   description:
-    "Learn how Prepulse helps students close the gap between resume claims and real interview readiness using transparent, rule-based checks.",
+    "Learn how PrepPulse helps students close the gap between resume claims and real interview readiness using transparent, rule-based checks.",
 };
 
 export default function AboutPage() {
@@ -17,12 +17,12 @@ export default function AboutPage() {
     <PublicLayout>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 space-y-10">
         <div className="space-y-4">
-          <Badge variant="default">About Prepulse</Badge>
+          <Badge variant="default">About PrepPulse</Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             A rule-based, evidence-first career-readiness platform
           </h1>
           <p className="text-base text-muted sm:text-lg">
-            Prepulse is built for college students and fresh graduates. Instead of acting as a
+            PrepPulse is built for college students and fresh graduates. Instead of acting as a
             job board or resume builder, it closes the gap between what your resume{" "}
             <span className="font-semibold text-foreground">claims</span> and what you can{" "}
             <span className="font-semibold text-foreground">explain and prove</span>.
@@ -73,7 +73,7 @@ export default function AboutPage() {
                 dictionary identify your claimed skills and sections.
               </p>
               <p>
-                Prepulse then builds targeted quizzes from a reviewed question bank and self-rated
+                PrepPulse then builds targeted quizzes from a reviewed question bank and self-rated
                 project prompts so you can spot weak areas before interviews.
               </p>
             </CardContent>
@@ -109,7 +109,7 @@ export default function AboutPage() {
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted">
             <p>
-              Prepulse uses transparent, deterministic formulas—no black-box AI or hidden
+              PrepPulse uses transparent, deterministic formulas—no black-box AI or hidden
               heuristics:
             </p>
             <ul className="space-y-2">

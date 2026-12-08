@@ -82,8 +82,7 @@ export function PublicFooter() {
           </p>
           <p>
             Built by {siteConfig.teamMembers.slice(0, -1).join(", ")} and{" "}
-            {siteConfig.teamMembers[siteConfig.teamMembers.length - 1]},{" "}
-            {siteConfig.institution}
+            {siteConfig.teamMembers[siteConfig.teamMembers.length - 1]}
           </p>
         </div>
       </div>

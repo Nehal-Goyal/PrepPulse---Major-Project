@@ -1,0 +1,18 @@
+ROHAN VERMA
+rohan.verma99@gmail.com | (555) 234-5678
+
+SKILLS
+Python, Machine Learning, Pandas, NumPy, Scikit-learn, Flask, Docker, Linux
+
+INTERNSHIPS
+Data Science Intern at InsightGrid (Jan 2025 - Apr 2025)
+- Built feature engineering pipelines in Pandas and NumPy for churn prediction.
+- Trained XGBoost and Scikit-learn classifiers achieving 0.84 F1 score.
+
+PROJECTS
+Energy Load Forecaster (Oct 2025 - Nov 2025)
+- Exposed time-series forecasts via a Flask REST API containerized with Docker.
+
+COURSES
+Deep Learning Specialization (Coursera)
+SQL for Data Analysis

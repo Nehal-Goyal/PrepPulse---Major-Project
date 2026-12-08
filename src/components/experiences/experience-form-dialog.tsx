@@ -20,10 +20,18 @@ import {
 import { SkillSelector } from "./skill-selector";
 import type { ExperienceItem, SkillItem } from "./types";
 
+export interface ExperiencePrefill {
+  type: ExperienceTypeValue;
+  title: string;
+  description: string;
+  skills: SkillItem[];
+}
+
 interface ExperienceFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   initialExperience: ExperienceItem | null;
+  prefill?: ExperiencePrefill | null;
   onSaved: (experience: ExperienceItem, isEdit: boolean) => void;
 }
 
@@ -36,14 +44,17 @@ export function ExperienceFormDialog({
   open,
   onOpenChange,
   initialExperience,
+  prefill,
   onSaved,
 }: ExperienceFormDialogProps) {
   const isEdit = Boolean(initialExperience);
 
   const [type, setType] = React.useState<ExperienceTypeValue>(
-    () => initialExperience?.type ?? "PROJECT"
+    () => initialExperience?.type ?? prefill?.type ?? "PROJECT"
   );
-  const [title, setTitle] = React.useState(() => initialExperience?.title ?? "");
+  const [title, setTitle] = React.useState(
+    () => initialExperience?.title ?? prefill?.title ?? ""
+  );
   const [organisation, setOrganisation] = React.useState(
     () => initialExperience?.organisation ?? ""
   );
@@ -54,14 +65,14 @@ export function ExperienceFormDialog({
     toDateInput(initialExperience?.endDate ?? null)
   );
   const [description, setDescription] = React.useState(
-    () => initialExperience?.description ?? ""
+    () => initialExperience?.description ?? prefill?.description ?? ""
   );
   const [contribution, setContribution] = React.useState(
     () => initialExperience?.contribution ?? ""
   );
   const [outcome, setOutcome] = React.useState(() => initialExperience?.outcome ?? "");
   const [selectedSkills, setSelectedSkills] = React.useState<SkillItem[]>(
-    () => initialExperience?.experienceSkills.map((es) => es.skill) ?? []
+    () => initialExperience?.experienceSkills.map((es) => es.skill) ?? prefill?.skills ?? []
   );
   const [error, setError] = React.useState<string | null>(null);
   const [saving, setSaving] = React.useState(false);

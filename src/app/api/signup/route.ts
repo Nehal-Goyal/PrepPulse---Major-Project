@@ -7,8 +7,17 @@ import { validatePassword } from "@/lib/auth/password";
 const signupSchema = z
   .object({
     name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
-    email: z.string().trim().email("Enter a valid email address"),
-    password: z.string().min(1, "Password is required").max(64, "Password must be 64 characters or fewer"),
+    email: z
+      .string()
+      .trim()
+      .email("Enter a valid email address")
+      .refine((val) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val), {
+        message: "Enter a valid email address (for example name@example.com)",
+      }),
+    password: z
+      .string()
+      .min(1, "Password is required")
+      .max(64, "Password must be 64 characters or fewer"),
   })
   .superRefine((data, ctx) => {
     const check = validatePassword(data.password, {
@@ -52,8 +61,8 @@ export async function POST(request: Request) {
     if (existing) {
       return NextResponse.json(
         {
-          error: "An account with this email already exists.",
-          fieldErrors: { email: "An account with this email already exists." },
+          error: "Email is already registered",
+          fieldErrors: { email: "Email is already registered" },
         },
         { status: 409 }
       );

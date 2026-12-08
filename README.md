@@ -1,6 +1,6 @@
-# Prepulse
+# PrepPulse
 
-Prepulse closes the gap between what a resume **claims** and what a student can **explain and prove**—using deterministic, rule-based parsing and scoring with zero runtime LLM/AI APIs.
+PrepPulse closes the gap between what a resume **claims** and what a student can **explain and prove**—using deterministic, rule-based parsing and scoring with zero runtime LLM/AI APIs.
 
 ## Tech Stack
 

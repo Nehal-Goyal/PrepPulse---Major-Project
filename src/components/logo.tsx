@@ -7,9 +7,9 @@ interface LogoProps {
 
 const sizeMap = {
   sm: {
-    box: "h-7 w-7 rounded-lg",
-    svg: "h-4 w-4",
-    text: "text-base",
+    box: "h-8 w-8 rounded-lg",
+    svg: "h-4.5 w-4.5",
+    text: "text-lg",
     gap: "gap-2",
   },
   md: {
@@ -19,8 +19,8 @@ const sizeMap = {
     gap: "gap-2.5",
   },
   lg: {
-    box: "h-11 w-11 rounded-xl",
-    svg: "h-6 w-6",
+    box: "h-12 w-12 rounded-2xl",
+    svg: "h-6.5 w-6.5",
     text: "text-2xl",
     gap: "gap-3",
   },
@@ -33,39 +33,49 @@ export function Logo({ size = "md", className }: LogoProps) {
     <span className={cn("inline-flex items-center select-none", styles.gap, className)}>
       <span
         className={cn(
-          "inline-flex shrink-0 items-center justify-center bg-gradient-to-br from-violet to-accent text-primary-foreground shadow-sm",
+          "inline-flex shrink-0 items-center justify-center bg-gradient-to-br from-primary via-violet to-accent text-primary-foreground shadow-sm ring-1 ring-primary/15",
           styles.box
         )}
         aria-hidden="true"
       >
+        {/* Resume + Verified Checkmark Corporate Emblem */}
         <svg
           viewBox="0 0 24 24"
           fill="none"
           className={styles.svg}
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Pulse line */}
           <path
-            d="M2.5 14H6.5L8.5 9.5L11 17.5L13.5 12H15.5"
+            d="M7 3.75H13.5L17.25 7.5V19.25C17.25 19.9404 16.6904 20.5 16 20.5H7C6.30964 20.5 5.75 19.9404 5.75 19.25V5C5.75 4.30964 6.30964 3.75 7 3.75Z"
             stroke="currentColor"
-            strokeWidth="2.1"
-            strokeLinecap="round"
+            strokeWidth="1.9"
             strokeLinejoin="round"
           />
-          {/* Small paper-plane motif */}
           <path
-            d="M15.5 12L21.5 6.5L18.5 14.5L16.8 12.6L15.5 12Z"
-            fill="currentColor"
+            d="M13.25 3.75V7.75H17.25"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8.75 11.25H13.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M8.75 14.75L10.75 16.75L14.5 13"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
             strokeLinejoin="round"
           />
         </svg>
       </span>
-      <span className={cn("font-heading font-bold tracking-tight", styles.text)}>
-        <span className="text-foreground">Pre</span>
+      <span className={cn("font-heading font-bold tracking-tight leading-none", styles.text)}>
+        <span className="text-primary">Prep</span>
         <span className="bg-gradient-to-r from-violet to-accent bg-clip-text text-transparent">
-          pulse
+          Pulse
         </span>
       </span>
     </span>
