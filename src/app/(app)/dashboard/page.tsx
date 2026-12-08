@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   Award,
   Briefcase,
@@ -8,16 +9,15 @@ import {
   FileText,
   FolderCheck,
   Sparkles,
-  User,
+  TrendingDown,
 } from "lucide-react";
 import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
+import { getUserAnalytics } from "@/lib/scoring/user-analytics";
 import { PageHeader } from "@/components/layout/page-header";
+import { ReadinessRingCard } from "@/components/dashboard/readiness-ring-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EvidenceStrengthBadge } from "@/components/evidence-strength-badge";
-import { EXPERIENCE_TYPE_LABELS } from "@/lib/validators/experience";
 import { cn } from "@/lib/utils";
 
 export default async function DashboardPage() {
@@ -25,310 +25,376 @@ export default async function DashboardPage() {
   const userId = session?.user?.id;
   if (!userId) return null;
 
-  const [resumes, experiences, userSkills] = await Promise.all([
-    prisma.resume.findMany({
-      where: { userId },
-      include: { _count: { select: { claims: true } } },
-      orderBy: { uploadedAt: "desc" },
-    }),
-    prisma.experience.findMany({
-      where: { userId },
-      include: {
-        evidence: { select: { id: true, kind: true } },
-        experienceSkills: { include: { skill: true } },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    prisma.userSkill.findMany({
-      where: { userId },
-      include: { skill: true },
-      take: 12,
-    }),
-  ]);
+  const data = await getUserAnalytics(userId);
+  const { counts, readiness, weakSkills, attemptTrend, unmatchedClaims } = data;
 
-  const totalResumes = resumes.length;
-  const totalClaims = resumes.reduce((sum, r) => sum + r._count.claims, 0);
-  const hasConfirmedResume = resumes.some((r) => r.status === "CONFIRMED");
-
-  const totalExperiences = experiences.length;
-  const totalEvidence = experiences.reduce((sum, e) => sum + e.evidence.length, 0);
-  const evidencedCount = experiences.filter((e) => e.evidence.length > 0).length;
-
-  const steps = [
+  const checklist = [
     {
-      title: "Upload your resume (PDF or DOCX)",
-      done: totalResumes > 0,
+      title: "Upload your resume",
+      done: counts.resumes > 0,
       href: "/resume",
-      cta: totalResumes > 0 ? "View resume" : "Upload resume",
+      cta: counts.resumes > 0 ? "Uploaded" : "Upload",
     },
     {
-      title: "Review & confirm extracted resume claims",
-      done: hasConfirmedResume,
+      title: "Review & confirm resume claims",
+      done: counts.hasConfirmedResume,
       href: "/resume",
-      cta: hasConfirmedResume ? "Reviewed" : "Review claims",
+      cta: counts.hasConfirmedResume ? "Confirmed" : "Review",
     },
     {
-      title: "Log at least one experience with your contribution",
-      done: totalExperiences > 0,
+      title: "Take a Knowledge Check quiz",
+      done: counts.attempts > 0,
+      href: "/check",
+      cta: counts.attempts > 0 ? "Completed" : "Start quiz",
+    },
+    {
+      title: "Add an experience with your contribution",
+      done: counts.experiences > 0,
       href: "/experiences",
-      cta: totalExperiences > 0 ? "Manage experiences" : "Add experience",
+      cta: counts.experiences > 0 ? "Logged" : "Add experience",
     },
     {
       title: "Attach verifiable evidence (link or file)",
-      done: totalEvidence > 0,
+      done: counts.evidenceItems > 0,
       href: "/experiences",
-      cta: totalEvidence > 0 ? "View evidence" : "Attach evidence",
+      cta: counts.evidenceItems > 0 ? "Attached" : "Add evidence",
     },
   ];
 
-  const completedSteps = steps.filter((s) => s.done).length;
-  const progressPct = Math.round((completedSteps / steps.length) * 100);
+  const completedCount = checklist.filter((c) => c.done).length;
+  const progressPct = Math.round((completedCount / checklist.length) * 100);
+
+  // Rule-based Next Best Actions
+  const nextActions: Array<{ label: string; href: string; cta: string }> = [];
+  if (counts.resumes === 0) {
+    nextActions.push({
+      label: "Upload your PDF or DOCX resume to extract your claimed skills.",
+      href: "/resume",
+      cta: "Upload resume",
+    });
+  } else if (!counts.hasConfirmedResume) {
+    nextActions.push({
+      label: "Review and confirm your extracted resume claims.",
+      href: "/resume",
+      cta: "Review claims",
+    });
+  }
+  if (unmatchedClaims.length > 0) {
+    nextActions.push({
+      label: `Document ${unmatchedClaims.length} claimed project/internship${unmatchedClaims.length === 1 ? "" : "s"} with evidence.`,
+      href: "/experiences",
+      cta: "Add experience",
+    });
+  }
+  if (weakSkills.length > 0) {
+    nextActions.push({
+      label: `Review and retry ${weakSkills.length} weak skill${weakSkills.length === 1 ? "" : "s"} below 70%.`,
+      href: "/gaps",
+      cta: "Open Gap Analysis",
+    });
+  } else if (counts.attempts === 0 && data.skills.length > 0) {
+    nextActions.push({
+      label: "Take your first Knowledge Check to measure skill confidence.",
+      href: "/check",
+      cta: "Start quiz",
+    });
+  }
 
   return (
     <div className="space-y-6">
       <PageHeader
         title={`Welcome, ${session?.user?.name || "Student"}`}
-        description="Follow your checklist below to verify resume claims and organize project evidence."
-        actionLabel={totalResumes === 0 ? "Upload resume" : "Add experience"}
-        actionHref={totalResumes === 0 ? "/resume" : "/experiences"}
+        description="Your evidence-backed readiness overview, weak skills, and next actions."
+        actionLabel={counts.attempts === 0 ? "Start Knowledge Check" : "View Gap Analysis"}
+        actionHref={counts.attempts === 0 ? "/check" : "/gaps"}
       />
 
-      {/* Live Stats Row */}
+      {/* Stat Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card className="transition-all hover:-translate-y-0.5 hover:shadow-md">
+        <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center justify-between">
-              <span>Resumes</span>
+              <span>Resume Claims</span>
               <FileText className="h-4 w-4 text-primary" />
             </CardDescription>
-            <CardTitle className="text-2xl">{totalResumes}</CardTitle>
+            <CardTitle className="text-2xl">{counts.claims}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xs text-muted">
-              {totalClaims} extracted claim{totalClaims === 1 ? "" : "s"}
-            </p>
+            <p className="text-xs text-muted">{counts.evidencedClaims} evidenced</p>
           </CardContent>
         </Card>
 
-        <Card className="transition-all hover:-translate-y-0.5 hover:shadow-md">
+        <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center justify-between">
               <span>Experiences</span>
               <Briefcase className="h-4 w-4 text-primary" />
             </CardDescription>
-            <CardTitle className="text-2xl">{totalExperiences}</CardTitle>
+            <CardTitle className="text-2xl">{counts.experiences}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-xs text-muted">{counts.evidenceItems} evidence items</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardDescription className="flex items-center justify-between">
+              <span>Tracked Skills</span>
+              <Award className="h-4 w-4 text-warning" />
+            </CardDescription>
+            <CardTitle className="text-2xl">{data.skills.length}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-xs text-muted">
-              {evidencedCount} backed by evidence
+              <Link href="/skills" className="text-primary hover:underline">
+                View skill map &rarr;
+              </Link>
             </p>
           </CardContent>
         </Card>
 
-        <Card className="transition-all hover:-translate-y-0.5 hover:shadow-md">
+        <Card>
           <CardHeader className="pb-2">
             <CardDescription className="flex items-center justify-between">
-              <span>Evidence Items</span>
+              <span>Quiz Attempts</span>
               <FolderCheck className="h-4 w-4 text-success" />
             </CardDescription>
-            <CardTitle className="text-2xl">{totalEvidence}</CardTitle>
+            <CardTitle className="text-2xl">{counts.attempts}</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xs text-muted">Links &amp; private files</p>
-          </CardContent>
-        </Card>
-
-        <Card className="transition-all hover:-translate-y-0.5 hover:shadow-md">
-          <CardHeader className="pb-2">
-            <CardDescription className="flex items-center justify-between">
-              <span>Skills Tracked</span>
-              <Award className="h-4 w-4 text-warning" />
-            </CardDescription>
-            <CardTitle className="text-2xl">{userSkills.length}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-xs text-muted">From resume &amp; experiences</p>
+            <p className="text-xs text-muted">
+              <Link href="/check" className="text-primary hover:underline">
+                Take a quiz &rarr;
+              </Link>
+            </p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Onboarding / Next Steps Checklist + Quick Actions */}
+      {/* Readiness Ring + Weakest 3 Skills + Recent Attempts */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <ReadinessRingCard readiness={readiness} />
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between gap-2">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <TrendingDown className="h-4 w-4 text-danger" />
+                Weakest 3 Skills
+              </CardTitle>
+              <CardDescription>Lowest quiz confidence</CardDescription>
+            </div>
+            <Link href="/gaps">
+              <Button variant="ghost" size="sm">
+                All gaps
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="space-y-2.5">
+            {weakSkills.length === 0 ? (
+              <p className="text-sm text-muted">
+                {counts.attempts === 0
+                  ? "Complete a quiz to see your weakest skills."
+                  : "No weak skills below 70% right now."}
+              </p>
+            ) : (
+              weakSkills.slice(0, 3).map((sk) => (
+                <div
+                  key={sk.skillId}
+                  className="flex items-center justify-between gap-2 rounded-lg bg-surface-muted px-3 py-2.5 text-sm"
+                >
+                  <span className="font-medium text-foreground">{sk.skillName}</span>
+                  <div className="flex items-center gap-2">
+                    <Badge
+                      variant={sk.confidenceLabel === "Weak" ? "danger" : "warning"}
+                    >
+                      {sk.confidence}%
+                    </Badge>
+                    <Link href={`/check?skillId=${sk.skillId}`}>
+                      <Button variant="outline" size="sm" className="h-7 px-2 text-xs">
+                        Retry
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between gap-2">
+            <div>
+              <CardTitle>Recent Attempts</CardTitle>
+              <CardDescription>Latest quiz scores</CardDescription>
+            </div>
+            <Link href="/check">
+              <Button variant="ghost" size="sm">
+                New quiz
+              </Button>
+            </Link>
+          </CardHeader>
+          <CardContent className="space-y-2.5">
+            {attemptTrend.length === 0 ? (
+              <p className="text-sm text-muted">No quiz attempts yet.</p>
+            ) : (
+              [...attemptTrend]
+                .reverse()
+                .slice(0, 4)
+                .map((att) => (
+                  <div
+                    key={att.attemptId}
+                    className="flex items-center justify-between rounded-lg bg-surface-muted px-3 py-2.5 text-sm"
+                  >
+                    <div>
+                      <p className="font-medium text-foreground">{att.scopeType}</p>
+                      <p className="text-xs text-muted">{att.dateLabel}</p>
+                    </div>
+                    <Badge
+                      variant={
+                        att.score >= 70
+                          ? "success"
+                          : att.score >= 40
+                            ? "warning"
+                            : "danger"
+                      }
+                    >
+                      {att.score}%
+                    </Badge>
+                  </div>
+                ))
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Next Best Actions + Onboarding Checklist */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
           <CardHeader>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <CardTitle className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-primary" />
-                  Your Setup Checklist
-                </CardTitle>
-                <CardDescription>
-                  Complete these steps to build your evidence-backed profile.
-                </CardDescription>
-              </div>
-              <Badge variant={completedSteps === steps.length ? "success" : "default"}>
-                {completedSteps} of {steps.length} done
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-primary" />
+              Next Best Actions
+            </CardTitle>
+            <CardDescription>Rule-based suggestions from your current data</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2.5">
+            {nextActions.length === 0 ? (
+              <p className="text-sm text-success font-medium">
+                You are in great shape—keep practicing periodically and adding new project
+                evidence.
+              </p>
+            ) : (
+              nextActions.map((act) => (
+                <div
+                  key={act.label}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-muted/40 px-4 py-3 text-sm"
+                >
+                  <span className="text-foreground">{act.label}</span>
+                  <Link href={act.href}>
+                    <Button variant="outline" size="sm" className="gap-1">
+                      {act.cta}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Button>
+                  </Link>
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle>Onboarding Checklist</CardTitle>
+              <Badge variant={completedCount === checklist.length ? "success" : "default"}>
+                {completedCount}/{checklist.length}
               </Badge>
             </div>
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface-muted">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-muted">
               <div
                 className="h-full bg-primary transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
           </CardHeader>
-          <CardContent className="space-y-2.5">
-            {steps.map((step) => (
+          <CardContent className="space-y-2">
+            {checklist.map((item) => (
               <div
-                key={step.title}
+                key={item.title}
                 className={cn(
-                  "flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm transition-colors",
-                  step.done
+                  "flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-sm",
+                  item.done
                     ? "border-success/30 bg-success-soft/30"
-                    : "border-border bg-surface-muted/40"
+                    : "border-border bg-surface"
                 )}
               >
-                <div className="flex items-center gap-3">
-                  {step.done ? (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
+                <span className="flex items-center gap-2 font-medium text-foreground">
+                  {item.done ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-success" />
                   ) : (
-                    <Circle className="h-5 w-5 shrink-0 text-muted" />
+                    <Circle className="h-4 w-4 shrink-0 text-muted" />
                   )}
-                  <span
-                    className={cn(
-                      "font-medium",
-                      step.done ? "text-foreground" : "text-foreground"
-                    )}
-                  >
-                    {step.title}
-                  </span>
-                </div>
-                <Link href={step.href}>
-                  <Button
-                    variant={step.done ? "ghost" : "outline"}
-                    size="sm"
-                    className="min-h-[36px] gap-1"
-                  >
-                    {step.cta}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                  {item.title}
+                </span>
+                <Link href={item.href}>
+                  <Button variant="ghost" size="sm" className="h-7 px-2 text-xs">
+                    {item.cta}
                   </Button>
                 </Link>
               </div>
             ))}
           </CardContent>
         </Card>
-
-        {/* Quick Navigation */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Quick Actions</CardTitle>
-            <CardDescription>Jump directly to any workspace tool</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2.5">
-            <Link href="/resume" className="block">
-              <Button variant="outline" className="min-h-[44px] w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-primary" />
-                  Resume Parser &amp; Review
-                </span>
-                <ArrowRight className="h-4 w-4 text-muted" />
-              </Button>
-            </Link>
-
-            <Link href="/experiences" className="block">
-              <Button variant="outline" className="min-h-[44px] w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <Briefcase className="h-4 w-4 text-primary" />
-                  Experiences &amp; Evidence
-                </span>
-                <ArrowRight className="h-4 w-4 text-muted" />
-              </Button>
-            </Link>
-
-            <Link href="/profile" className="block">
-              <Button variant="outline" className="min-h-[44px] w-full justify-between">
-                <span className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-primary" />
-                  View Evidence Profile
-                </span>
-                <ArrowRight className="h-4 w-4 text-muted" />
-              </Button>
-            </Link>
-
-            <div className="mt-4 rounded-xl border border-border bg-surface-muted/50 p-3 text-xs text-muted space-y-1">
-              <p className="font-semibold text-foreground">Coming in Phases 3 &amp; 4</p>
-              <p>
-                Knowledge Check quizzes (<code>/check</code>) and Gap &amp; Readiness Analytics (
-                <code>/skills</code>, <code>/gaps</code>) will unlock once enabled.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
       </div>
 
-      {/* Recent Experiences Preview */}
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-4">
-          <div>
-            <CardTitle>Recent Experiences</CardTitle>
+      {/* Claimed but not documented */}
+      {unmatchedClaims.length > 0 && (
+        <Card className="border-warning/40">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-warning" />
+              Claimed but not documented ({unmatchedClaims.length})
+            </CardTitle>
             <CardDescription>
-              Your latest documented projects, internships, and activities
+              These projects or internships on your resume do not match a logged experience yet.
             </CardDescription>
-          </div>
-          <Link href="/experiences">
-            <Button variant="outline" size="sm">
-              View all
-            </Button>
-          </Link>
-        </CardHeader>
-        <CardContent>
-          {experiences.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center space-y-3">
-              <p className="text-sm text-muted">
-                No experiences logged yet. Add one manually or promote a project from your
-                uploaded resume.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <Link href="/experiences">
-                  <Button size="sm">Add experience</Button>
-                </Link>
-                <Link href="/resume">
-                  <Button variant="outline" size="sm">
-                    Upload resume
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {experiences.slice(0, 3).map((exp) => (
+          </CardHeader>
+          <CardContent className="space-y-2.5">
+            {unmatchedClaims.map((claim) => {
+              const expHref = `/experiences?fromType=${claim.claimType}&fromTitle=${encodeURIComponent(
+                claim.title
+              )}&fromDesc=${encodeURIComponent(
+                claim.description
+              )}&fromSkills=${encodeURIComponent(claim.techSkills.join(", "))}`;
+              return (
                 <div
-                  key={exp.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-muted/30 p-3.5"
+                  key={claim.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-muted/40 px-4 py-3 text-sm"
                 >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="neutral">{EXPERIENCE_TYPE_LABELS[exp.type]}</Badge>
-                      <span className="font-semibold text-foreground truncate">{exp.title}</span>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="warning">Claimed only</Badge>
+                      <span className="font-semibold text-foreground">{claim.title}</span>
                     </div>
-                    <p className="text-xs text-muted line-clamp-1">{exp.contribution}</p>
+                    {claim.techSkills.length > 0 && (
+                      <p className="text-xs text-muted">
+                        Skills: {claim.techSkills.join(", ")}
+                      </p>
+                    )}
                   </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs text-muted">
-                      {exp.evidence.length} evidence
-                    </span>
-                    <EvidenceStrengthBadge
-                      contribution={exp.contribution}
-                      evidenceItems={exp.evidence.map((e) => ({ kind: e.kind }))}
-                    />
-                  </div>
+                  <Link href={expHref}>
+                    <Button size="sm" variant="outline">
+                      Add experience
+                    </Button>
+                  </Link>
                 </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+              );
+            })}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

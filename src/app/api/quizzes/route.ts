@@ -50,7 +50,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { scopeType, scopeId, difficulty, count } = parsed.data;
+    const { scopeType, scopeId, skillIds, difficulty, count } = parsed.data;
     const userId = session.user.id;
 
     let targetSkills: string[] = [];
@@ -120,9 +120,12 @@ export async function POST(request: Request) {
         targetSkills = expSkills;
       }
     } else {
-      // RESUME scope: all UserSkills owned by user
+      // RESUME scope: all UserSkills (or filtered by skillIds for Retry weak areas)
       const userSkills = await prisma.userSkill.findMany({
-        where: { userId },
+        where: {
+          userId,
+          ...(skillIds && skillIds.length > 0 ? { skillId: { in: skillIds } } : {}),
+        },
         include: { skill: true },
       });
       targetSkills = userSkills.map((us) => us.skill.name);

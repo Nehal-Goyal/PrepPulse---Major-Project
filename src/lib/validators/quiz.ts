@@ -3,6 +3,7 @@ import { z } from "zod";
 export const createQuizSchema = z.object({
   scopeType: z.enum(["RESUME", "SKILL", "PROJECT"]),
   scopeId: z.string().trim().optional().nullable(),
+  skillIds: z.array(z.string().min(1)).max(30).optional(),
   difficulty: z.enum(["BASIC", "INTERMEDIATE", "MIXED"]),
   count: z.union([z.literal(5), z.literal(10), z.literal(15)]),
 });

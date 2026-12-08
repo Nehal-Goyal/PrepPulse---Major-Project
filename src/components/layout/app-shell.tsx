@@ -14,6 +14,7 @@ import {
   Settings,
   LogOut,
   Menu,
+  TrendingDown,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ const primaryNav: NavItem[] = [
   { label: "Check", href: "/check", icon: CheckCircle2 },
   { label: "Experiences", href: "/experiences", icon: Briefcase },
   { label: "Skills", href: "/skills", icon: Award },
+  { label: "Gaps", href: "/gaps", icon: TrendingDown },
   { label: "Profile", href: "/profile", icon: User },
 ];
 
