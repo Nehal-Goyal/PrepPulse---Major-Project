@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Github, Mail, Users, GraduationCap } from "lucide-react";
+import { GitBranch, Mail, Users, School } from "lucide-react";
 import { PublicLayout } from "@/components/layout/public-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +43,7 @@ export default function ContactPage() {
                 ))}
               </ul>
               <p className="flex items-center gap-2 text-sm text-muted">
-                <GraduationCap className="h-4 w-4 shrink-0 text-primary" />
+                <School className="h-4 w-4 shrink-0 text-primary" />
                 <span>{siteConfig.institution}</span>
               </p>
             </CardContent>
@@ -75,7 +75,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                 >
                   <Button variant="outline" className="min-h-[44px] w-full gap-2">
-                    <Github className="h-4 w-4" />
+                    <GitBranch className="h-4 w-4" />
                     View on GitHub
                   </Button>
                 </a>
