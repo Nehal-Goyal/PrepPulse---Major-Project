@@ -128,6 +128,9 @@ export function ResumeClient({
   const [reviewSkills, setReviewSkills] = React.useState<ReviewSkill[]>(initialReview.skills);
   const [reviewClaims, setReviewClaims] = React.useState<ReviewClaim[]>(initialReview.claims);
   const [newSkillName, setNewSkillName] = React.useState("");
+  const [collapsedCategories, setCollapsedCategories] = React.useState<Set<string>>(
+    () => new Set(["Soft Skills"])
+  );
 
   const [dragActive, setDragActive] = React.useState(false);
   const [uploadStage, setUploadStage] = React.useState<UploadStage>("idle");
@@ -235,6 +238,26 @@ export function ResumeClient({
 
   const handleRemoveSkill = (name: string) => {
     setReviewSkills((prev) => prev.filter((s) => s.name !== name));
+  };
+
+  const handleClearCategory = (category: string) => {
+    setReviewSkills((prev) => prev.filter((s) => s.category !== category));
+  };
+
+  const handleKeepSkillsSectionOnly = () => {
+    setReviewSkills((prev) => prev.filter((s) => s.section === "Skills" || s.section === "Manual"));
+  };
+
+  const toggleCategory = (category: string) => {
+    setCollapsedCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(category)) {
+        next.delete(category);
+      } else {
+        next.add(category);
+      }
+      return next;
+    });
   };
 
   const handleAddClaim = (
@@ -500,9 +523,19 @@ export function ResumeClient({
             {reviewMessage && (
               <div
                 role="status"
-                className="rounded-lg border border-success/30 bg-success-soft px-4 py-3 text-sm font-medium text-success"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-success/30 bg-success-soft px-4 py-3 text-sm font-medium text-success"
               >
-                {reviewMessage}
+                <span>{reviewMessage}</span>
+                <div className="flex flex-wrap gap-2">
+                  <Link href="/experiences">
+                    <Button size="sm" variant="outline">
+                      Back up with Experiences
+                    </Button>
+                  </Link>
+                  <Link href="/check">
+                    <Button size="sm">Quiz my skills</Button>
+                  </Link>
+                </div>
               </div>
             )}
 
@@ -518,10 +551,28 @@ export function ResumeClient({
             {/* Skills Grouped by Category */}
             <div className="space-y-3">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <h2 className="text-base font-semibold text-foreground">
-                  Extracted Skills ({reviewSkills.length})
-                </h2>
-                <div className="flex gap-2">
+                <div>
+                  <h2 className="text-base font-semibold text-foreground">
+                    Extracted Skills ({reviewSkills.length})
+                  </h2>
+                  <p className="text-xs text-muted">
+                    These skills power your Knowledge Check quizzes and Gap Report. Remove any
+                    you do not want to be tested on.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {reviewSkills.some((s) => s.section === "Skills") &&
+                    reviewSkills.some((s) => s.section !== "Skills" && s.section !== "Manual") && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={handleKeepSkillsSectionOnly}
+                        className="min-h-[40px]"
+                      >
+                        Keep Skills section only
+                      </Button>
+                    )}
                   <Input
                     value={newSkillName}
                     onChange={(e) => setNewSkillName(e.target.value)}
@@ -532,7 +583,7 @@ export function ResumeClient({
                       }
                     }}
                     placeholder="Add skill (e.g. Docker)"
-                    className="h-10 sm:w-56"
+                    className="h-10 sm:w-48"
                     aria-label="Add skill"
                   />
                   <Button
@@ -553,35 +604,57 @@ export function ResumeClient({
                 </p>
               ) : (
                 <div className="space-y-3">
-                  {groupedSkills.map(([category, items]) => (
-                    <div key={category} className="space-y-1.5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                        {category}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {items.map((sk) => (
-                          <Badge
-                            key={sk.name}
-                            variant="default"
-                            className="gap-1.5 py-1 pl-3 pr-1.5 text-xs"
+                  {groupedSkills.map(([category, items]) => {
+                    const isCollapsed = collapsedCategories.has(category);
+                    return (
+                      <div
+                        key={category}
+                        className="rounded-lg border border-border bg-surface-muted/30 p-3 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleCategory(category)}
+                            className="text-xs font-semibold uppercase tracking-wider text-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                           >
-                            <span>{sk.name}</span>
-                            <span className="text-[11px] opacity-75">
-                              ({sk.section} · {sk.count}×)
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveSkill(sk.name)}
-                              className="rounded-full p-0.5 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-                              aria-label={`Remove ${sk.name}`}
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
-                          </Badge>
-                        ))}
+                            {category} ({items.length}) {isCollapsed ? "▸ Show" : "▾"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleClearCategory(category)}
+                            className="text-xs font-medium text-muted hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                          >
+                            Clear category
+                          </button>
+                        </div>
+
+                        {!isCollapsed && (
+                          <div className="flex flex-wrap gap-2">
+                            {items.map((sk) => (
+                              <Badge
+                                key={sk.name}
+                                variant="default"
+                                className="gap-1.5 py-1 pl-3 pr-1.5 text-xs"
+                              >
+                                <span>{sk.name}</span>
+                                <span className="text-[11px] opacity-75">
+                                  ({sk.section} · {sk.count}×)
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveSkill(sk.name)}
+                                  className="rounded-full p-0.5 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                                  aria-label={`Remove ${sk.name}`}
+                                >
+                                  <X className="h-3 w-3" />
+                                </button>
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>

@@ -1,0 +1,2421 @@
+[
+  {
+    "id": "py-b1",
+    "skill": "Python",
+    "difficulty": "BASIC",
+    "prompt": "What is the key difference between a Python list and a tuple?",
+    "options": [
+      "Lists are mutable while tuples are immutable",
+      "Tuples can only hold integers",
+      "Lists cannot contain duplicate values",
+      "Tuples are always faster to sort in place"
+    ],
+    "correctIndex": 0,
+    "explanation": "A list can be modified after creation (append, remove, reassign), whereas a tuple cannot be changed once created.",
+    "reviewed": false
+  },
+  {
+    "id": "py-b2",
+    "skill": "Python",
+    "difficulty": "BASIC",
+    "prompt": "What does `dict.get('k', 0)` return when key `'k'` is missing from the dictionary?",
+    "options": [
+      "0",
+      "None",
+      "Raises a KeyError",
+      "False"
+    ],
+    "correctIndex": 0,
+    "explanation": "dict.get(key, default) returns the default value (0 here) instead of raising a KeyError when the key is absent.",
+    "reviewed": false
+  },
+  {
+    "id": "py-b3",
+    "skill": "Python",
+    "difficulty": "BASIC",
+    "prompt": "Why is `if __name__ == '__main__':` used in a Python script?",
+    "options": [
+      "To run that block only when the file is executed directly, not when imported",
+      "To mark a function as private to the module",
+      "To improve runtime performance by compiling to bytecode",
+      "To declare the entry point required by the Python syntax"
+    ],
+    "correctIndex": 0,
+    "explanation": "When a file is imported, __name__ equals the module name; when run directly, __name__ equals '__main__'.",
+    "reviewed": false
+  },
+  {
+    "id": "py-b4",
+    "skill": "Python",
+    "difficulty": "BASIC",
+    "prompt": "What is the output of `[x * 2 for x in [1, 2, 3] if x > 1]`?",
+    "options": [
+      "[4, 6]",
+      "[2, 4, 6]",
+      "[2, 3]",
+      "[1, 4, 6]"
+    ],
+    "correctIndex": 0,
+    "explanation": "The comprehension filters to x > 1 (2 and 3) and multiplies each by 2, yielding [4, 6].",
+    "reviewed": false
+  },
+  {
+    "id": "py-i1",
+    "skill": "Python",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why is using a mutable default argument like `def add(item, target=[]):` discouraged in Python?",
+    "options": [
+      "The default list is created once at function definition and shared across calls",
+      "Python raises a SyntaxError for list literals in signatures",
+      "It forces the parameter to become read-only",
+      "It slows down garbage collection on every call"
+    ],
+    "correctIndex": 0,
+    "explanation": "Default arguments are evaluated once when def executes, so mutating target persists across subsequent calls without an argument.",
+    "reviewed": false
+  },
+  {
+    "id": "py-i2",
+    "skill": "Python",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What advantage does a generator (`yield`) have over building a full list for large datasets?",
+    "options": [
+      "It produces items lazily one at a time, using O(1) memory",
+      "It automatically runs across multiple CPU cores",
+      "It allows random indexing by position in O(1) time",
+      "It caches every yielded value on disk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Generators compute and yield one item per iteration without materializing the entire sequence in memory.",
+    "reviewed": false
+  },
+  {
+    "id": "py-i3",
+    "skill": "Python",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does a context manager (`with open(...) as f:`) guarantee?",
+    "options": [
+      "The resource cleanup (__exit__) runs even if an exception occurs inside the block",
+      "The file is automatically encrypted before closing",
+      "The file is read asynchronously in a background thread",
+      "All exceptions inside the block are silently ignored"
+    ],
+    "correctIndex": 0,
+    "explanation": "The with statement invokes __exit__ when leaving the block, ensuring files or locks are closed reliably.",
+    "reviewed": false
+  },
+  {
+    "id": "py-i4",
+    "skill": "Python",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the difference between `is` and `==` in Python?",
+    "options": [
+      "`is` checks object identity (same memory reference), while `==` checks value equality",
+      "`is` compares types only, while `==` converts types automatically",
+      "They are identical for all objects",
+      "`is` works only on numbers and booleans"
+    ],
+    "correctIndex": 0,
+    "explanation": "`is` evaluates id(a) == id(b), whereas `==` invokes __eq__ to compare values.",
+    "reviewed": false
+  },
+
+  {
+    "id": "java-b1",
+    "skill": "Java",
+    "difficulty": "BASIC",
+    "prompt": "Why should you compare two `String` values in Java using `.equals()` instead of `==`?",
+    "options": [
+      "`==` compares object references, while `.equals()` compares character contents",
+      "`==` causes a compile-time error on String variables",
+      "`.equals()` ignores case automatically",
+      "`==` only works on primitive char values"
+    ],
+    "correctIndex": 0,
+    "explanation": "In Java, `==` checks whether two references point to the exact same object in memory, whereas String.equals() checks content.",
+    "reviewed": false
+  },
+  {
+    "id": "java-b2",
+    "skill": "Java",
+    "difficulty": "BASIC",
+    "prompt": "What does the `final` keyword do when applied to a Java variable?",
+    "options": [
+      "Prevents the variable from being reassigned after initialization",
+      "Makes the variable accessible from any package",
+      "Deletes the variable as soon as a method returns",
+      "Allows the variable to be overridden in subclasses"
+    ],
+    "correctIndex": 0,
+    "explanation": "A final variable can only be assigned once; for objects, the reference cannot change (though internal state may still be mutable).",
+    "reviewed": false
+  },
+  {
+    "id": "java-b3",
+    "skill": "Java",
+    "difficulty": "BASIC",
+    "prompt": "What is the main difference between `ArrayList` and a standard array `int[]` in Java?",
+    "options": [
+      "`ArrayList` can resize dynamically and stores objects, while `int[]` has a fixed length",
+      "`ArrayList` can only store primitive types",
+      "`int[]` is automatically synchronized across threads",
+      "`ArrayList` does not support indexed access"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standard arrays have a fixed size set at creation, while ArrayList grows automatically and holds reference types (e.g. Integer).",
+    "reviewed": false
+  },
+  {
+    "id": "java-b4",
+    "skill": "Java",
+    "difficulty": "BASIC",
+    "prompt": "What is the purpose of a `try-catch-finally` block in Java?",
+    "options": [
+      "To handle exceptions and run cleanup code in `finally` regardless of whether an exception occurred",
+      "To retry a failing method three times automatically",
+      "To convert checked exceptions into syntax warnings",
+      "To pause execution until garbage collection finishes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Code in `finally` executes after `try` and any matching `catch`, making it useful for closing resources.",
+    "reviewed": false
+  },
+  {
+    "id": "java-i1",
+    "skill": "Java",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "If you override `equals()` in a Java class, why must you also override `hashCode()`?",
+    "options": [
+      "Hash-based collections like HashMap require equal objects to produce the same hash code",
+      "The Java compiler refuses to compile any class without both methods",
+      "Because `equals()` calls `hashCode()` internally by default",
+      "To allow the object to be serialized to JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "HashMap and HashSet use hashCode() to pick a bucket first; if two equal objects have different hash codes, lookups fail.",
+    "reviewed": false
+  },
+  {
+    "id": "java-i2",
+    "skill": "Java",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the difference between a checked and an unchecked exception in Java?",
+    "options": [
+      "Checked exceptions must be declared or caught at compile time; unchecked (RuntimeException) do not",
+      "Unchecked exceptions cannot be caught with a catch block",
+      "Checked exceptions crash the JVM immediately",
+      "Unchecked exceptions are only thrown by the garbage collector"
+    ],
+    "correctIndex": 0,
+    "explanation": "Checked exceptions (e.g. IOException) are verified by the compiler; RuntimeException subclasses are unchecked.",
+    "reviewed": false
+  },
+  {
+    "id": "java-i3",
+    "skill": "Java",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "When should you use `StringBuilder` instead of concatenating `String` in a loop?",
+    "options": [
+      "When building a string across many iterations, because `String` is immutable and creates new objects each time",
+      "Only when working with multi-threaded synchronization",
+      "When comparing two strings alphabetically",
+      "When reading binary files from disk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Repeated `+` concatenation on immutable Strings allocates O(n^2) characters, whereas StringBuilder appends in amortized O(n).",
+    "reviewed": false
+  },
+  {
+    "id": "java-i4",
+    "skill": "Java",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the key difference between an `interface` and an `abstract class` in Java?",
+    "options": [
+      "A class can implement multiple interfaces, whereas it can extend only one abstract class",
+      "Interfaces can never contain default method implementations",
+      "Abstract classes cannot have constructors",
+      "Interfaces can hold mutable instance state fields"
+    ],
+    "correctIndex": 0,
+    "explanation": "Java supports single class inheritance but multiple interface implementation; abstract classes can hold instance fields and constructors.",
+    "reviewed": false
+  },
+
+  {
+    "id": "js-b1",
+    "skill": "JavaScript",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `===` and `==` in JavaScript?",
+    "options": [
+      "`===` checks both value and type without coercion, while `==` performs type coercion",
+      "`===` only works on objects and arrays",
+      "`==` is faster because it skips type checking",
+      "They behave identically for strings and numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict equality (===) returns false if types differ, avoiding surprises like `'5' == 5` evaluating to true.",
+    "reviewed": false
+  },
+  {
+    "id": "js-b2",
+    "skill": "JavaScript",
+    "difficulty": "BASIC",
+    "prompt": "How does `const` behave when declaring an array or object in JavaScript?",
+    "options": [
+      "The variable binding cannot be reassigned, though properties or elements inside can still be mutated",
+      "The entire object becomes deeply frozen and immutable",
+      "The object can only be read inside the same function",
+      "It copies the object by value on every access"
+    ],
+    "correctIndex": 0,
+    "explanation": "`const` prevents reassigning the variable reference, not mutating the contents of the referenced object or array.",
+    "reviewed": false
+  },
+  {
+    "id": "js-b3",
+    "skill": "JavaScript",
+    "difficulty": "BASIC",
+    "prompt": "What does `Array.prototype.map()` return?",
+    "options": [
+      "A new array of the same length with the callback's return values",
+      "It mutates the original array in place and returns undefined",
+      "A single reduced value",
+      "Only the elements where the callback returned true"
+    ],
+    "correctIndex": 0,
+    "explanation": "map() transforms each element and returns a brand-new array without mutating the original array.",
+    "reviewed": false
+  },
+  {
+    "id": "js-b4",
+    "skill": "JavaScript",
+    "difficulty": "BASIC",
+    "prompt": "What is the purpose of `async` and `await` in JavaScript?",
+    "options": [
+      "To write Promise-based asynchronous code in a sequential, readable style",
+      "To spawn separate OS threads for CPU-heavy loops",
+      "To disable the browser event loop",
+      "To convert synchronous functions into WebSockets"
+    ],
+    "correctIndex": 0,
+    "explanation": "`await` pauses execution inside an `async` function until a Promise settles, without blocking the main thread.",
+    "reviewed": false
+  },
+  {
+    "id": "js-i1",
+    "skill": "JavaScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is a closure in JavaScript?",
+    "options": [
+      "A function that retains access to variables from its outer lexical scope even after the outer function has returned",
+      "A syntax block that automatically closes network connections",
+      "A class method marked with `#`",
+      "A way to prevent garbage collection of global variables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Closures allow inner functions to remember and access variables from their enclosing scope after the outer function finishes.",
+    "reviewed": false
+  },
+  {
+    "id": "js-i2",
+    "skill": "JavaScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "In the JavaScript event loop, which runs first after the current synchronous call stack clears?",
+    "options": [
+      "Microtasks (such as resolved Promise `.then` callbacks) before macrotasks (such as `setTimeout`)",
+      "`setTimeout(..., 0)` callbacks before Promise callbacks",
+      "Network I/O callbacks before synchronous code",
+      "Animation frames before the current function finishes"
+    ],
+    "correctIndex": 0,
+    "explanation": "After each call stack drains, the engine flushes the entire microtask queue (Promises) before picking the next macrotask.",
+    "reviewed": false
+  },
+  {
+    "id": "js-i3",
+    "skill": "JavaScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why is debouncing useful on a search input that calls an API?",
+    "options": [
+      "It waits until the user pauses typing for a set delay before firing the request, reducing redundant API calls",
+      "It caches all previous responses permanently in localStorage",
+      "It encrypts the query string before sending",
+      "It forces all requests to run sequentially on the server"
+    ],
+    "correctIndex": 0,
+    "explanation": "Debouncing resets a timer on each keystroke so the handler only executes once typing pauses for the configured interval.",
+    "reviewed": false
+  },
+  {
+    "id": "js-i4",
+    "skill": "JavaScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `Promise.all([p1, p2])` do if `p1` rejects?",
+    "options": [
+      "It immediately rejects with `p1`'s rejection reason without waiting for `p2` to settle",
+      "It waits for `p2` and returns `[null, result2]`",
+      "It retries `p1` once before failing",
+      "It silently ignores the rejection"
+    ],
+    "correctIndex": 0,
+    "explanation": "Promise.all fails fast: if any input promise rejects, the combined promise rejects immediately (unlike Promise.allSettled).",
+    "reviewed": false
+  },
+
+  {
+    "id": "ts-b1",
+    "skill": "TypeScript",
+    "difficulty": "BASIC",
+    "prompt": "When does TypeScript perform type checking?",
+    "options": [
+      "At compile time before JavaScript is emitted and executed",
+      "Only at runtime in the browser",
+      "Only inside database queries",
+      "After the production server starts"
+    ],
+    "correctIndex": 0,
+    "explanation": "TypeScript types are erased during compilation; type checking catches mismatches statically during build/development.",
+    "reviewed": false
+  },
+  {
+    "id": "ts-b2",
+    "skill": "TypeScript",
+    "difficulty": "BASIC",
+    "prompt": "Why is `unknown` safer than `any` in TypeScript?",
+    "options": [
+      "`unknown` requires narrowing or type checking before you can access properties or call methods on it",
+      "`unknown` automatically validates JSON schemas at runtime",
+      "`any` cannot hold primitive values like strings",
+      "`unknown` strips out null and undefined automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "`any` disables type checking completely, whereas `unknown` forces you to verify the type before using the value.",
+    "reviewed": false
+  },
+  {
+    "id": "ts-b3",
+    "skill": "TypeScript",
+    "difficulty": "BASIC",
+    "prompt": "What does the `?` in `interface User { bio?: string }` mean?",
+    "options": [
+      "`bio` is optional and may be `string | undefined`",
+      "`bio` must be a non-empty string",
+      "`bio` is read-only after creation",
+      "`bio` can hold any type"
+    ],
+    "correctIndex": 0,
+    "explanation": "An optional property can be omitted when creating the object, and its type includes undefined.",
+    "reviewed": false
+  },
+  {
+    "id": "ts-b4",
+    "skill": "TypeScript",
+    "difficulty": "BASIC",
+    "prompt": "What is a union type such as `type Status = 'pending' | 'done'` used for?",
+    "options": [
+      "To restrict a variable to one of a fixed set of allowed values or types",
+      "To merge two database tables together",
+      "To convert a string into a number at runtime",
+      "To make all properties optional"
+    ],
+    "correctIndex": 0,
+    "explanation": "Union types let a value be one of several specific types or string literals, enforced at compile time.",
+    "reviewed": false
+  },
+  {
+    "id": "ts-i1",
+    "skill": "TypeScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is a discriminated union in TypeScript?",
+    "options": [
+      "A union of object types sharing a common literal property (like `kind`) that lets TypeScript narrow each branch safely",
+      "A type that excludes null and undefined",
+      "An interface that extends multiple classes",
+      "A generic function with two type parameters"
+    ],
+    "correctIndex": 0,
+    "explanation": "Checking the shared literal discriminant (e.g. `if (item.kind === 'LINK')`) narrows the object to that specific variant.",
+    "reviewed": false
+  },
+  {
+    "id": "ts-i2",
+    "skill": "TypeScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why are TypeScript generics (`function identity<T>(arg: T): T`) useful?",
+    "options": [
+      "They preserve type relationships between inputs and outputs across different caller types without losing type safety",
+      "They make compiled JavaScript bundles smaller",
+      "They generate runtime validation errors automatically",
+      "They allow bypassing strict null checks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Generics parameterize types so reusable functions and components keep exact input-to-output type information.",
+    "reviewed": false
+  },
+  {
+    "id": "ts-i3",
+    "skill": "TypeScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `Pick<User, 'id' | 'name'>` produce?",
+    "options": [
+      "A new type containing only the `id` and `name` properties from `User`",
+      "A type with `id` and `name` removed from `User`",
+      "A tuple of `['id', 'name']`",
+      "A type where `id` and `name` are optional"
+    ],
+    "correctIndex": 0,
+    "explanation": "`Pick<T, K>` constructs a type by selecting only the specified keys K from T (the opposite of `Omit<T, K>`).",
+    "reviewed": false
+  },
+  {
+    "id": "ts-i4",
+    "skill": "TypeScript",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why do you still need a runtime validator like Zod if you already use TypeScript?",
+    "options": [
+      "TypeScript types are erased at runtime, so external inputs (API payloads, forms) can still violate expected shapes",
+      "Zod compiles TypeScript faster than tsc",
+      "TypeScript cannot type-check JSON files",
+      "Zod replaces the need for HTTPS"
+    ],
+    "correctIndex": 0,
+    "explanation": "TypeScript only checks code statically; untrusted runtime data from requests or forms must be validated at runtime.",
+    "reviewed": false
+  },
+
+  {
+    "id": "react-b1",
+    "skill": "React",
+    "difficulty": "BASIC",
+    "prompt": "What is the key difference between `props` and `state` in a React component?",
+    "options": [
+      "Props are passed from parent to child (read-only), while state is managed internally by the component",
+      "State is shared globally across all components by default",
+      "Props can only hold string values",
+      "Changing props never causes a re-render"
+    ],
+    "correctIndex": 0,
+    "explanation": "Props flow downward as read-only inputs from a parent, whereas state represents mutable data owned by the component.",
+    "reviewed": false
+  },
+  {
+    "id": "react-b2",
+    "skill": "React",
+    "difficulty": "BASIC",
+    "prompt": "Why should you pass a stable, unique `key` prop when rendering a list in React?",
+    "options": [
+      "So React can accurately track which items were added, moved, or removed across re-renders",
+      "So CSS styles apply automatically to list items",
+      "Because JavaScript arrays require a `key` property",
+      "To sort the list alphabetically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Keys help React's reconciliation match elements between renders; using array indexes can cause state bugs when items reorder.",
+    "reviewed": false
+  },
+  {
+    "id": "react-b3",
+    "skill": "React",
+    "difficulty": "BASIC",
+    "prompt": "What happens if you mutate a React state array directly (e.g. `items.push(x); setItems(items)`)?",
+    "options": [
+      "React may skip re-rendering because the array reference has not changed",
+      "React automatically clones the array deeply",
+      "The browser throws a TypeError immediately",
+      "All sibling components unmount"
+    ],
+    "correctIndex": 0,
+    "explanation": "React uses Object.is reference comparison on state updates; passing a new array (`[...items, x]`) ensures a re-render.",
+    "reviewed": false
+  },
+  {
+    "id": "react-b4",
+    "skill": "React",
+    "difficulty": "BASIC",
+    "prompt": "What is a controlled input in React?",
+    "options": [
+      "An input whose value is driven by React state and updated via `onChange`",
+      "An input that cannot be edited by the user",
+      "An input validated only by HTML5 `required`",
+      "An input rendered outside the React tree"
+    ],
+    "correctIndex": 0,
+    "explanation": "In a controlled component, React state is the single source of truth for the input's `value`.",
+    "reviewed": false
+  },
+  {
+    "id": "react-i1",
+    "skill": "React",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does returning a cleanup function from `useEffect` do?",
+    "options": [
+      "Runs before the effect re-runs and when the component unmounts, preventing leaks like stale timers or listeners",
+      "Resets all component state to initial values",
+      "Prevents the component from ever unmounting",
+      "Runs only if an error is thrown inside `useEffect`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cleanup functions cancel subscriptions, timers, or AbortControllers when dependencies change or the component unmounts.",
+    "reviewed": false
+  },
+  {
+    "id": "react-i2",
+    "skill": "React",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should you use the functional updater `setCount((prev) => prev + 1)` when updating state based on the previous value?",
+    "options": [
+      "It guarantees you read the latest queued state even when multiple updates are batched",
+      "It skips the virtual DOM diffing step",
+      "It persists state across page refreshes",
+      "It prevents child components from re-rendering"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because React batches state updates, reading `count` directly can use a stale closure value; `prev => prev + 1` always uses the latest.",
+    "reviewed": false
+  },
+  {
+    "id": "react-i3",
+    "skill": "React",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "When is `useMemo` actually worth using?",
+    "options": [
+      "To avoid recomputing an expensive derived value or to preserve object identity passed to memoized children",
+      "Around every single variable and string in a component",
+      "To fetch data from an API on mount",
+      "To replace `useState` for form inputs"
+    ],
+    "correctIndex": 0,
+    "explanation": "useMemo adds memoization overhead, so it helps mainly for expensive calculations or referential stability.",
+    "reviewed": false
+  },
+  {
+    "id": "react-i4",
+    "skill": "React",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is \"lifting state up\" in React?",
+    "options": [
+      "Moving shared state to the closest common parent so multiple sibling components stay in sync",
+      "Storing all state in `window.localStorage`",
+      "Converting class components into Server Components",
+      "Passing callbacks down through `useEffect`"
+    ],
+    "correctIndex": 0,
+    "explanation": "When two components need to share or coordinate data, placing that state in their nearest common ancestor keeps them synchronized.",
+    "reviewed": false
+  },
+
+  {
+    "id": "node-b1",
+    "skill": "Node.js",
+    "difficulty": "BASIC",
+    "prompt": "Why is Node.js well suited for I/O-heavy web APIs despite running JavaScript on a single main thread?",
+    "options": [
+      "It uses a non-blocking, event-driven I/O model so the thread can handle other requests while waiting on DB or network calls",
+      "It compiles JavaScript into multi-threaded C++ automatically",
+      "It blocks all other connections until one database query completes",
+      "It runs only inside web browsers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Asynchronous non-blocking I/O lets Node.js serve thousands of concurrent I/O-bound connections on one event loop.",
+    "reviewed": false
+  },
+  {
+    "id": "node-b2",
+    "skill": "Node.js",
+    "difficulty": "BASIC",
+    "prompt": "What is the purpose of `package-lock.json`?",
+    "options": [
+      "To lock the exact dependency versions installed so every environment gets reproducible builds",
+      "To store secret API keys for production",
+      "To configure TypeScript compiler paths",
+      "To list files ignored by Git"
+    ],
+    "correctIndex": 0,
+    "explanation": "package-lock.json records the exact resolved dependency tree so teammates and CI/Vercel install identical versions.",
+    "reviewed": false
+  },
+  {
+    "id": "node-b3",
+    "skill": "Node.js",
+    "difficulty": "BASIC",
+    "prompt": "Why should secrets like database URLs be read from `process.env` rather than hard-coded?",
+    "options": [
+      "So credentials stay out of source control and can differ between local, staging, and production environments",
+      "Because `process.env` encrypts values in memory",
+      "Because Node.js cannot parse strings containing URLs in code",
+      "To make `npm run build` skip TypeScript checks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Environment variables keep secrets out of Git and allow per-environment configuration without code edits.",
+    "reviewed": false
+  },
+  {
+    "id": "node-b4",
+    "skill": "Node.js",
+    "difficulty": "BASIC",
+    "prompt": "What is `npm` in the Node.js ecosystem?",
+    "options": [
+      "A package manager and script runner for installing libraries and running project tasks",
+      "A relational database engine",
+      "A CSS preprocessor",
+      "A browser rendering engine"
+    ],
+    "correctIndex": 0,
+    "explanation": "npm manages third-party packages in node_modules and executes scripts defined in package.json.",
+    "reviewed": false
+  },
+  {
+    "id": "node-i1",
+    "skill": "Node.js",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should you avoid calling `fs.readFileSync` inside an HTTP request handler in Node.js?",
+    "options": [
+      "It blocks the single event loop thread, stalling all other incoming requests until the disk read finishes",
+      "It deletes the file after reading",
+      "It throws an error in asynchronous functions",
+      "It bypasses operating system permissions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Synchronous I/O freezes the event loop for all concurrent users; async `fs.promises.readFile` or streams should be used instead.",
+    "reviewed": false
+  },
+  {
+    "id": "node-i2",
+    "skill": "Node.js",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why are Node.js streams useful when processing large files?",
+    "options": [
+      "They process data chunk by chunk instead of buffering the entire file in memory at once",
+      "They compress files automatically to ZIP",
+      "They store files directly in PostgreSQL",
+      "They run exclusively on the client browser"
+    ],
+    "correctIndex": 0,
+    "explanation": "Streams keep memory usage bounded and low by reading and transforming chunks incrementally.",
+    "reviewed": false
+  },
+  {
+    "id": "node-i3",
+    "skill": "Node.js",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "In Express/Node middleware, what happens if a middleware neither sends a response nor calls `next()`?",
+    "options": [
+      "The request hangs until the client or server times out",
+      "Express automatically calls the next route after 10ms",
+      "Node.js restarts the server process",
+      "It returns HTTP 204 No Content automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Control only advances down the middleware chain when `next()` is invoked or a response is sent.",
+    "reviewed": false
+  },
+  {
+    "id": "node-i4",
+    "skill": "Node.js",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What happens if an async error is thrown in a Node process without a `try/catch` or `.catch()` handler?",
+    "options": [
+      "It triggers an unhandled rejection, which can crash the process or leak hanging requests",
+      "Node.js automatically retries the function",
+      "It returns HTTP 200 with an empty object",
+      "The error is converted into a console.log warning only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unhandled promise rejections terminate modern Node.js processes by default; async handlers should catch and return proper error responses.",
+    "reviewed": false
+  },
+
+  {
+    "id": "sql-b1",
+    "skill": "SQL",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `WHERE` and `HAVING` in SQL?",
+    "options": [
+      "`WHERE` filters individual rows before grouping, while `HAVING` filters groups after `GROUP BY`",
+      "`HAVING` can only be used with `DELETE` statements",
+      "`WHERE` is used only for primary keys",
+      "They are completely interchangeable in all queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "WHERE runs before aggregation, whereas HAVING filters aggregated groups (e.g. `HAVING COUNT(*) > 2`).",
+    "reviewed": false
+  },
+  {
+    "id": "sql-b2",
+    "skill": "SQL",
+    "difficulty": "BASIC",
+    "prompt": "What does an `INNER JOIN` return compared to a `LEFT JOIN`?",
+    "options": [
+      "`INNER JOIN` returns only matching rows from both tables; `LEFT JOIN` keeps all rows from the left table with NULLs if unmatched",
+      "`INNER JOIN` returns all rows from both tables even without matches",
+      "`LEFT JOIN` deletes unmatched rows from the right table",
+      "`INNER JOIN` requires at least three tables"
+    ],
+    "correctIndex": 0,
+    "explanation": "LEFT JOIN preserves every row from the left table regardless of whether a matching row exists in the right table.",
+    "reviewed": false
+  },
+  {
+    "id": "sql-b3",
+    "skill": "SQL",
+    "difficulty": "BASIC",
+    "prompt": "What two guarantees does a `PRIMARY KEY` constraint enforce on a column?",
+    "options": [
+      "Every value must be unique and cannot be NULL",
+      "Values must be auto-incrementing integers only",
+      "Values are encrypted automatically",
+      "Rows are sorted alphabetically on every read"
+    ],
+    "correctIndex": 0,
+    "explanation": "A primary key uniquely identifies each row in a table, requiring both uniqueness and NOT NULL.",
+    "reviewed": false
+  },
+  {
+    "id": "sql-b4",
+    "skill": "SQL",
+    "difficulty": "BASIC",
+    "prompt": "What does `SELECT DISTINCT category FROM skills;` return?",
+    "options": [
+      "Each unique category value without duplicates",
+      "Only categories that appear exactly once in the table",
+      "The total count of rows in `skills`",
+      "All columns sorted by category"
+    ],
+    "correctIndex": 0,
+    "explanation": "DISTINCT removes duplicate rows from the result set.",
+    "reviewed": false
+  },
+  {
+    "id": "sql-i1",
+    "skill": "SQL",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the main tradeoff of adding many indexes to a SQL table?",
+    "options": [
+      "Read queries become faster, but `INSERT`/`UPDATE`/`DELETE` writes slow down and storage usage increases",
+      "Indexes slow down `SELECT` queries on primary keys",
+      "Indexes remove foreign key constraints",
+      "Indexes prevent transactions from rolling back"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every write must update the table and all its indexes, trading write speed and disk space for faster lookups.",
+    "reviewed": false
+  },
+  {
+    "id": "sql-i2",
+    "skill": "SQL",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why do parameterized queries (prepared statements) prevent SQL injection?",
+    "options": [
+      "The database treats bound parameter values strictly as data, never as executable SQL syntax",
+      "They automatically hash all string inputs",
+      "They block all `SELECT` statements",
+      "They run queries only in read-only mode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Separating SQL structure from parameter data ensures user input cannot alter the query's syntax tree.",
+    "reviewed": false
+  },
+  {
+    "id": "sql-i3",
+    "skill": "SQL",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is a database transaction (`BEGIN` ... `COMMIT` / `ROLLBACK`) used for?",
+    "options": [
+      "To group multiple operations so either all succeed together or none take effect (atomicity)",
+      "To compress table backups",
+      "To bypass foreign key checks",
+      "To convert relational rows into JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transactions ensure all-or-nothing execution (e.g. debiting one account and crediting another) and rollback on failure.",
+    "reviewed": false
+  },
+  {
+    "id": "sql-i4",
+    "skill": "SQL",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the N+1 query problem when using an ORM?",
+    "options": [
+      "Running 1 query for a list of N items and then N separate queries for each item's related records",
+      "Having N+1 tables without primary keys",
+      "Returning N+1 columns in a `SELECT *` query",
+      "Failing to close a database connection after N queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "N+1 queries cause excessive database round-trips; eager loading (JOIN / `include`) fetches related data in 1–2 queries.",
+    "reviewed": false
+  },
+
+  {
+    "id": "mongo-b1",
+    "skill": "MongoDB",
+    "difficulty": "BASIC",
+    "prompt": "How does MongoDB store data compared to a relational database like PostgreSQL?",
+    "options": [
+      "As BSON/JSON-like documents inside collections rather than fixed-schema rows in tables",
+      "As plain CSV files on local disk",
+      "Only as key-value strings in RAM",
+      "As normalized tables with strict foreign key joins"
+    ],
+    "correctIndex": 0,
+    "explanation": "MongoDB is a document database where collections hold flexible BSON documents.",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-b2",
+    "skill": "MongoDB",
+    "difficulty": "BASIC",
+    "prompt": "What is the role of the `_id` field in a MongoDB document?",
+    "options": [
+      "It is a required unique identifier for each document in a collection, indexed automatically",
+      "It stores the document's creation password",
+      "It defines the maximum size of the document",
+      "It is only added when you create a text index"
+    ],
+    "correctIndex": 0,
+    "explanation": "Every MongoDB document has a unique `_id` primary key (defaulting to an ObjectId if omitted).",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-b3",
+    "skill": "MongoDB",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `findOne()` and `find()` in MongoDB?",
+    "options": [
+      "`findOne()` returns a single matching document (or null), while `find()` returns a cursor to all matching documents",
+      "`findOne()` deletes the document after reading",
+      "`find()` can only return 10 documents",
+      "`findOne()` does not accept a filter object"
+    ],
+    "correctIndex": 0,
+    "explanation": "find() returns a cursor over matching documents, whereas findOne() returns the first match directly.",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-b4",
+    "skill": "MongoDB",
+    "difficulty": "BASIC",
+    "prompt": "Why is projection (e.g. `{ passwordHash: 0 }`) used in MongoDB queries?",
+    "options": [
+      "To return only the needed fields and exclude sensitive or bulky fields from the response",
+      "To encrypt fields inside the database",
+      "To convert BSON into SQL tables",
+      "To sort documents by creation time"
+    ],
+    "correctIndex": 0,
+    "explanation": "Projections reduce network payload and prevent sensitive fields like password hashes from being returned.",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-i1",
+    "skill": "MongoDB",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "When should you embed subdocuments versus referencing another collection in MongoDB?",
+    "options": [
+      "Embed bounded data that is read and updated together; reference unbounded or independently shared data",
+      "Always embed everything into a single 16 MB document",
+      "Always reference every field to mimic SQL third normal form",
+      "Embedding is only allowed for arrays of numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Embedding avoids extra queries for small, tightly coupled data, while referencing avoids hitting the 16 MB limit and duplication.",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-i2",
+    "skill": "MongoDB",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "In a MongoDB aggregation pipeline, why should `$match` be placed as early as possible?",
+    "options": [
+      "It filters out irrelevant documents early and can leverage collection indexes before later stages",
+      "Because `$match` fails if placed after `$group`",
+      "It automatically creates a new index on every field",
+      "It converts all strings to lowercase"
+    ],
+    "correctIndex": 0,
+    "explanation": "Early $match reduces the number of documents flowing through expensive stages like $group and $sort.",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-i3",
+    "skill": "MongoDB",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does a compound index `{ userId: 1, createdAt: -1 }` optimize?",
+    "options": [
+      "Queries filtering by `userId` and sorting by `createdAt` descending",
+      "Queries that only filter by `createdAt` without `userId`",
+      "Full-text search across all string fields",
+      "Automatic deletion of expired documents"
+    ],
+    "correctIndex": 0,
+    "explanation": "Compound indexes follow the ESR / prefix rule: filtering on the leading key `userId` and sorting by `createdAt` uses the index efficiently.",
+    "reviewed": false
+  },
+  {
+    "id": "mongo-i4",
+    "skill": "MongoDB",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `updateOne({ _id }, { $set: { status: 'CONFIRMED' } })` do compared to passing `{ status: 'CONFIRMED' }` without `$set`?",
+    "options": [
+      "`$set` updates only the `status` field while preserving other fields on the document",
+      "Without `$set`, MongoDB updates all documents in the collection",
+      "`$set` creates a new collection",
+      "There is no difference in MongoDB"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using `$set` modifies only the specified fields instead of replacing the document (modern drivers even reject non-operator updates).",
+    "reviewed": false
+  },
+
+  {
+    "id": "git-b1",
+    "skill": "Git",
+    "difficulty": "BASIC",
+    "prompt": "What is the purpose of the staging area (`git add`) before `git commit`?",
+    "options": [
+      "It lets you choose exactly which modified files or changes go into the next commit snapshot",
+      "It pushes your code directly to GitHub",
+      "It deletes untracked files automatically",
+      "It merges your branch into `main`"
+    ],
+    "correctIndex": 0,
+    "explanation": "The staging area (index) lets you craft focused commits by selecting specific changes before committing.",
+    "reviewed": false
+  },
+  {
+    "id": "git-b2",
+    "skill": "Git",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `git fetch` and `git pull`?",
+    "options": [
+      "`git fetch` downloads remote changes without modifying your working branch; `git pull` fetches and merges/rebases them",
+      "`git fetch` deletes local branches",
+      "`git pull` only updates `.gitignore`",
+      "They are identical aliases"
+    ],
+    "correctIndex": 0,
+    "explanation": "git fetch safely updates remote-tracking branches so you can inspect changes before integrating them.",
+    "reviewed": false
+  },
+  {
+    "id": "git-b3",
+    "skill": "Git",
+    "difficulty": "BASIC",
+    "prompt": "Why should `.env` be listed in `.gitignore` while `.env.example` is committed?",
+    "options": [
+      "So real secrets never enter Git history, while teammates still know which variables are required",
+      "Because Git cannot track files starting with a dot",
+      "To make `npm run build` ignore environment variables",
+      "Because `.env.example` is encrypted by Git"
+    ],
+    "correctIndex": 0,
+    "explanation": "Secrets in Git history are exposed to anyone with repo access; `.env.example` documents keys safely without values.",
+    "reviewed": false
+  },
+  {
+    "id": "git-b4",
+    "skill": "Git",
+    "difficulty": "BASIC",
+    "prompt": "When does a Git merge conflict occur?",
+    "options": [
+      "When two branches modify the same lines of a file (or one deletes a file the other edited) and Git cannot auto-resolve",
+      "Whenever you create a new branch",
+      "When two files have different names",
+      "Whenever `git status` shows untracked files"
+    ],
+    "correctIndex": 0,
+    "explanation": "Git auto-merges non-overlapping edits, but pauses and asks you to choose when the same lines conflict.",
+    "reviewed": false
+  },
+  {
+    "id": "git-i1",
+    "skill": "Git",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the difference between `git revert <commit>` and `git reset --hard <commit>` on a shared branch?",
+    "options": [
+      "`git revert` creates a new commit that undoes the changes safely without rewriting shared history; `reset --hard` rewrites history",
+      "`git revert` permanently deletes the commit from GitHub without a trace",
+      "`git reset --hard` preserves uncommitted local changes",
+      "They perform the exact same operation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rewriting pushed history with reset forces teammates to deal with diverged branches; revert is safe for shared branches.",
+    "reviewed": false
+  },
+  {
+    "id": "git-i2",
+    "skill": "Git",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `git stash` do?",
+    "options": [
+      "Temporarily saves uncommitted working-directory changes so you can switch branches cleanly and reapply them later",
+      "Permanently deletes all local commits",
+      "Compresses the `.git` folder",
+      "Uploads uncommitted files to a remote branch"
+    ],
+    "correctIndex": 0,
+    "explanation": "git stash shelves tracked modifications on a stack so your working tree is clean for another task.",
+    "reviewed": false
+  },
+  {
+    "id": "git-i3",
+    "skill": "Git",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should you avoid running `git rebase` on commits already pushed to a shared `main` branch?",
+    "options": [
+      "Rebase creates new commit hashes, rewriting history and causing conflicts for anyone else pulling that branch",
+      "Rebase deletes `.gitignore`",
+      "Rebase can only combine two commits at a time",
+      "Rebase disables GitHub Actions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rebasing rewrites commit history; it is great for cleaning up local feature branches, not shared public branches.",
+    "reviewed": false
+  },
+  {
+    "id": "git-i4",
+    "skill": "Git",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `git cherry-pick <commit>` do?",
+    "options": [
+      "Applies the changes from a specific commit on another branch as a new commit on your current branch",
+      "Deletes all commits except the chosen one",
+      "Creates a new tag on the remote repository",
+      "Stages only the first line of every modified file"
+    ],
+    "correctIndex": 0,
+    "explanation": "cherry-pick copies a single commit (e.g. a hotfix) onto your active branch without merging the entire other branch.",
+    "reviewed": false
+  },
+
+  {
+    "id": "html-b1",
+    "skill": "HTML",
+    "difficulty": "BASIC",
+    "prompt": "Why should you use semantic tags like `<main>`, `<nav>`, and `<button>` instead of `<div>` everywhere?",
+    "options": [
+      "They give screen readers, keyboard users, and search engines clear structural meaning and built-in behavior",
+      "Because `<div>` tags cannot be styled with CSS",
+      "Because browsers refuse to render pages without `<nav>`",
+      "They automatically make forms submit via AJAX"
+    ],
+    "correctIndex": 0,
+    "explanation": "Semantic HTML provides built-in keyboard focus, ARIA roles, and landmarks for assistive technologies.",
+    "reviewed": false
+  },
+  {
+    "id": "html-b2",
+    "skill": "HTML",
+    "difficulty": "BASIC",
+    "prompt": "How does `<label for='email'>` improve both usability and accessibility?",
+    "options": [
+      "Screen readers announce the label for the input, and clicking the label focuses the input",
+      "It validates that the input contains an `@` symbol",
+      "It encrypts the field before form submission",
+      "It makes the input required automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Associating a `<label>` via `for` (matching the input's `id`) links the accessible name and expands the click target.",
+    "reviewed": false
+  },
+  {
+    "id": "html-b3",
+    "skill": "HTML",
+    "difficulty": "BASIC",
+    "prompt": "What is the purpose of the `alt` attribute on an `<img>` element?",
+    "options": [
+      "To provide text describing the image for screen readers and when the image fails to load",
+      "To set the image's hover tooltip only",
+      "To resize the image proportionally",
+      "To lazy-load the image"
+    ],
+    "correctIndex": 0,
+    "explanation": "Alt text makes visual content accessible to screen readers (use `alt=''` for purely decorative images).",
+    "reviewed": false
+  },
+  {
+    "id": "html-b4",
+    "skill": "HTML",
+    "difficulty": "BASIC",
+    "prompt": "Inside a `<form>`, what happens if a `<button>` does not specify `type='button'`?",
+    "options": [
+      "It defaults to `type='submit'` and submits the form when clicked",
+      "It does nothing when clicked",
+      "It resets all form inputs",
+      "It opens a new browser tab"
+    ],
+    "correctIndex": 0,
+    "explanation": "In HTML, buttons inside a `<form>` default to `submit`, so non-submit actions (like password eye toggles) must use `type='button'`.",
+    "reviewed": false
+  },
+  {
+    "id": "html-i1",
+    "skill": "HTML",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "When should you use `aria-live='polite'` or `role='alert'` on a status message?",
+    "options": [
+      "When updating dynamic validation errors or notifications so screen readers announce them without moving focus",
+      "On every static paragraph in an article",
+      "Only inside `<head>` meta tags",
+      "To make a button look red"
+    ],
+    "correctIndex": 0,
+    "explanation": "Live regions inform assistive technology users when important dynamic content changes on the page.",
+    "reviewed": false
+  },
+  {
+    "id": "html-i2",
+    "skill": "HTML",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should heading levels (`<h1>` through `<h6>`) follow a logical hierarchy without skipping levels?",
+    "options": [
+      "Screen reader users often navigate pages by jumping through headings to understand page structure",
+      "Browsers fail to load CSS if `<h3>` comes before `<h2>`",
+      "`<h1>` can only be used inside `<footer>`",
+      "Skipping levels slows down JavaScript execution"
+    ],
+    "correctIndex": 0,
+    "explanation": "Logical heading order lets assistive technology users scan sections accurately; visual size should be styled with CSS, not arbitrary tags.",
+    "reviewed": false
+  },
+  {
+    "id": "html-i3",
+    "skill": "HTML",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does adding `rel='noopener noreferrer'` to a link with `target='_blank'` prevent?",
+    "options": [
+      "It prevents the newly opened page from accessing `window.opener` and protects referrer privacy",
+      "It blocks the link from opening in a new tab",
+      "It caches the target page offline",
+      "It disables cookies on your own site"
+    ],
+    "correctIndex": 0,
+    "explanation": "noopener prevents reverse tabnabbing attacks via `window.opener`, and noreferrer hides the origin URL.",
+    "reviewed": false
+  },
+  {
+    "id": "html-i4",
+    "skill": "HTML",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the difference between `defer` and `async` on a `<script>` tag?",
+    "options": [
+      "`defer` downloads in parallel and executes in order after HTML parsing; `async` executes immediately once downloaded",
+      "`async` waits until all images finish loading",
+      "`defer` blocks HTML parsing completely",
+      "They behave identically for multiple scripts"
+    ],
+    "correctIndex": 0,
+    "explanation": "`defer` preserves script execution order after the DOM is parsed, while `async` runs as soon as fetched in arbitrary order.",
+    "reviewed": false
+  },
+
+  {
+    "id": "css-b1",
+    "skill": "CSS",
+    "difficulty": "BASIC",
+    "prompt": "In the CSS box model, what is the difference between `padding` and `margin`?",
+    "options": [
+      "`padding` is space inside the border around content; `margin` is space outside the border between elements",
+      "`margin` is always coloured with the background; `padding` is transparent",
+      "`padding` collapses between adjacent elements while `margin` never collapses",
+      "They are aliases for the same property"
+    ],
+    "correctIndex": 0,
+    "explanation": "Padding adds breathing room inside an element's border (showing its background), while margin separates elements externally.",
+    "reviewed": false
+  },
+  {
+    "id": "css-b2",
+    "skill": "CSS",
+    "difficulty": "BASIC",
+    "prompt": "What does `box-sizing: border-box` change?",
+    "options": [
+      "Element `width` and `height` include content, padding, and border instead of adding padding/border on top",
+      "It removes all borders from the element",
+      "It forces all elements to become Flexbox containers",
+      "It centers text horizontally"
+    ],
+    "correctIndex": 0,
+    "explanation": "With border-box, setting `width: 100%` plus padding won't unexpectedly overflow the parent container.",
+    "reviewed": false
+  },
+  {
+    "id": "css-b3",
+    "skill": "CSS",
+    "difficulty": "BASIC",
+    "prompt": "When is CSS Flexbox usually preferred over CSS Grid?",
+    "options": [
+      "For one-dimensional layouts (a single row or column), whereas Grid excels at two-dimensional rows and columns",
+      "Only for styling text fonts",
+      "Flexbox cannot wrap items onto new lines",
+      "Grid does not work inside responsive media queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flexbox aligns items along one axis (row or column), while Grid controls both rows and columns simultaneously.",
+    "reviewed": false
+  },
+  {
+    "id": "css-b4",
+    "skill": "CSS",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `rem` and `px` units in CSS?",
+    "options": [
+      "`rem` scales relative to the root `<html>` font size, whereas `px` is a fixed pixel unit",
+      "`rem` is relative to the parent element's width",
+      "`px` scales automatically when users change browser font size",
+      "`rem` can only be used for margins"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using `rem` for typography and spacing respects user browser font-size preferences for better accessibility.",
+    "reviewed": false
+  },
+  {
+    "id": "css-i1",
+    "skill": "CSS",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Which selector has higher CSS specificity: `#nav .item a` or `.header .nav-list .item a`?",
+    "options": [
+      "`#nav .item a` because an ID selector outweighs any number of class selectors",
+      "`.header .nav-list .item a` because it has more total selectors",
+      "They have equal specificity",
+      "Whichever appears first in the stylesheet wins"
+    ],
+    "correctIndex": 0,
+    "explanation": "Specificity compares (ID, class/attribute/pseudo-class, element) tuples: (1,1,1) beats (0,3,1).",
+    "reviewed": false
+  },
+  {
+    "id": "css-i2",
+    "skill": "CSS",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why does `position: sticky; top: 0` sometimes fail to stick when scrolling?",
+    "options": [
+      "An ancestor element has `overflow: hidden` (or `overflow: auto/scroll`), trapping the sticky container",
+      "Sticky positioning requires JavaScript",
+      "`top: 0` is invalid with sticky",
+      "Sticky only works on `<footer>` elements"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sticky elements stick relative to their nearest scrolling ancestor; `overflow: hidden` on a parent blocks sticky behavior.",
+    "reviewed": false
+  },
+  {
+    "id": "css-i3",
+    "skill": "CSS",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `@media (prefers-reduced-motion: reduce)` allow you to do?",
+    "options": [
+      "Disable or tone down animations and smooth scrolling for users sensitive to motion",
+      "Reduce image file sizes automatically",
+      "Switch the site to dark mode",
+      "Increase font contrast to 10:1"
+    ],
+    "correctIndex": 0,
+    "explanation": "Respecting prefers-reduced-motion improves comfort and accessibility for users with vestibular sensitivities.",
+    "reviewed": false
+  },
+  {
+    "id": "css-i4",
+    "skill": "CSS",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should you style `:focus-visible` rather than removing `outline: none` on buttons and links?",
+    "options": [
+      "`:focus-visible` shows a clear focus ring for keyboard navigation without showing it on every mouse click",
+      "`:focus-visible` improves SEO ranking",
+      "`outline: none` disables the `onClick` handler",
+      "`:focus-visible` makes elements sticky"
+    ],
+    "correctIndex": 0,
+    "explanation": "Keyboard users depend on visible focus indicators to know which interactive element is active.",
+    "reviewed": false
+  },
+
+  {
+    "id": "dsa-b1",
+    "skill": "DSA",
+    "difficulty": "BASIC",
+    "prompt": "What is the average-case time complexity of looking up a key in a Hash Map?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "correctIndex": 0,
+    "explanation": "A well-distributed hash function maps keys directly to buckets in constant O(1) expected time.",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-b2",
+    "skill": "DSA",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between a Stack and a Queue?",
+    "options": [
+      "A Stack is LIFO (Last-In, First-Out) while a Queue is FIFO (First-In, First-Out)",
+      "A Queue is LIFO while a Stack is FIFO",
+      "Stacks only store numbers while Queues store strings",
+      "Stacks cannot be implemented using arrays"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stack pops the most recently pushed item (LIFO); Queue dequeues the oldest enqueued item (FIFO).",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-b3",
+    "skill": "DSA",
+    "difficulty": "BASIC",
+    "prompt": "What precondition is required for Binary Search to work on an array?",
+    "options": [
+      "The array must be sorted",
+      "The array must contain only positive integers",
+      "The array length must be a power of 2",
+      "The array must have no duplicate elements"
+    ],
+    "correctIndex": 0,
+    "explanation": "Binary search halves the search interval by comparing the midpoint against the target, which requires monotonic/sorted order.",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-b4",
+    "skill": "DSA",
+    "difficulty": "BASIC",
+    "prompt": "What is the worst-case time complexity of accessing the i-th element in a singly linked list?",
+    "options": [
+      "O(n)",
+      "O(1)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike arrays, linked lists do not have contiguous memory offsets, so reaching index i requires traversing i nodes from the head.",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-i1",
+    "skill": "DSA",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Which graph traversal guarantees finding the shortest path (fewest edges) in an unweighted graph?",
+    "options": [
+      "Breadth-First Search (BFS)",
+      "Depth-First Search (DFS)",
+      "Pre-order traversal",
+      "Topological sort"
+    ],
+    "correctIndex": 0,
+    "explanation": "BFS explores vertices layer by layer in order of distance from the source, so the first time it reaches a node is via fewest edges.",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-i2",
+    "skill": "DSA",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why does Merge Sort have O(n log n) worst-case time complexity while basic Quicksort has O(n^2) worst-case?",
+    "options": [
+      "Merge Sort always splits the array in half, whereas poor pivot choices in Quicksort can create unbalanced partitions",
+      "Quicksort does not use recursion",
+      "Merge Sort sorts in place with O(1) extra space",
+      "Quicksort cannot sort negative numbers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Guaranteed 50/50 splits give Merge Sort O(n log n) worst-case, while adversarial pivots degrade basic Quicksort to O(n^2).",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-i3",
+    "skill": "DSA",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "When is Dynamic Programming (memoization or tabulation) applicable?",
+    "options": [
+      "When a problem has overlapping subproblems and optimal substructure",
+      "Only when the input is already sorted",
+      "Whenever a greedy choice fails to terminate",
+      "Only for graph shortest-path problems with negative cycles"
+    ],
+    "correctIndex": 0,
+    "explanation": "DP avoids recomputing identical subproblems by caching results when optimal solutions build on optimal sub-solutions.",
+    "reviewed": false
+  },
+  {
+    "id": "dsa-i4",
+    "skill": "DSA",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What data structure is typically used to implement a Priority Queue with O(log n) insert and extract-min?",
+    "options": [
+      "A Binary Heap",
+      "A Doubly Linked List",
+      "A Hash Set",
+      "A Stack"
+    ],
+    "correctIndex": 0,
+    "explanation": "A binary heap maintains the heap property in a compact array, supporting O(log n) push/pop and O(1) peek.",
+    "reviewed": false
+  },
+
+  {
+    "id": "oop-b1",
+    "skill": "OOP",
+    "difficulty": "BASIC",
+    "prompt": "What is encapsulation in Object-Oriented Programming?",
+    "options": [
+      "Bundling data and methods together while restricting direct access to internal state via a public interface",
+      "Inheriting methods from multiple parent classes",
+      "Converting a class into static helper functions",
+      "Running two methods in parallel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Encapsulation hides internal implementation details and protects invariants by exposing controlled methods.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-b2",
+    "skill": "OOP",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between a Class and an Object?",
+    "options": [
+      "A class is a blueprint/template; an object is a concrete instance created from that blueprint",
+      "An object is a blueprint; a class is an instance",
+      "Classes exist only at runtime; objects exist only at compile time",
+      "They mean the exact same thing"
+    ],
+    "correctIndex": 0,
+    "explanation": "You define a class once and instantiate one or more objects with their own state from it.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-b3",
+    "skill": "OOP",
+    "difficulty": "BASIC",
+    "prompt": "What does polymorphism allow in OOP?",
+    "options": [
+      "Treating objects of different subclasses through a common interface or base type while each executes its own behavior",
+      "Storing multiple data types in a single integer",
+      "Preventing any subclass from overriding methods",
+      "Deleting unused objects automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Polymorphism lets callers invoke a method on a base/interface type and dispatch to the subclass's specific implementation.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-b4",
+    "skill": "OOP",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between method overloading and method overriding?",
+    "options": [
+      "Overloading uses the same method name with different parameter lists; overriding redefines a parent method in a subclass",
+      "Overriding happens at compile time; overloading happens only at runtime",
+      "Overloading requires inheritance; overriding does not",
+      "They are identical terms"
+    ],
+    "correctIndex": 0,
+    "explanation": "Overloading varies parameter signatures within a class, while overriding replaces an inherited method's implementation.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-i1",
+    "skill": "OOP",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why is \"composition over inheritance\" often recommended in OOP design?",
+    "options": [
+      "Composition avoids rigid, brittle class hierarchies and lets behavior be swapped or combined flexibly at runtime",
+      "Because inheritance cannot share methods",
+      "Composition eliminates the need for interfaces",
+      "Inheritance is deprecated in all modern languages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Deep inheritance couples subclasses tightly to parent internals; composing small collaborating objects stays modular.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-i2",
+    "skill": "OOP",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does the Single Responsibility Principle (the 'S' in SOLID) state?",
+    "options": [
+      "A class or module should have one cohesive reason to change",
+      "A class may only have one method",
+      "Every program should contain only one class",
+      "A subclass may only inherit from one interface"
+    ],
+    "correctIndex": 0,
+    "explanation": "Keeping each class focused on one responsibility makes code easier to test, understand, and modify without side effects.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-i3",
+    "skill": "OOP",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does the Liskov Substitution Principle require?",
+    "options": [
+      "Subclasses must be substitutable for their base class without breaking the expectations or correctness of callers",
+      "Every base class must be abstract",
+      "Subclasses must add at least one new field",
+      "All methods must be static"
+    ],
+    "correctIndex": 0,
+    "explanation": "If code works with a Base type, passing a Subclass should honor the same contract without unexpected exceptions.",
+    "reviewed": false
+  },
+  {
+    "id": "oop-i4",
+    "skill": "OOP",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is Dependency Injection?",
+    "options": [
+      "Passing a class's dependencies from the outside rather than hard-coding `new Dependency()` inside it",
+      "Importing global variables at the top of a file",
+      "Automatically downloading npm packages",
+      "Inheriting from a database connection class"
+    ],
+    "correctIndex": 0,
+    "explanation": "Injecting dependencies decouples components and makes it easy to swap real services for mocks in unit tests.",
+    "reviewed": false
+  },
+
+  {
+    "id": "ml-b1",
+    "skill": "Machine Learning",
+    "difficulty": "BASIC",
+    "prompt": "What is the main difference between supervised and unsupervised learning?",
+    "options": [
+      "Supervised learning trains on labeled input-output pairs; unsupervised learning finds patterns in unlabeled data",
+      "Unsupervised learning always achieves higher accuracy",
+      "Supervised learning cannot perform classification",
+      "Unsupervised learning requires a GPU while supervised does not"
+    ],
+    "correctIndex": 0,
+    "explanation": "Supervised models learn from known target labels (classification/regression), whereas unsupervised models discover structure (clustering/PCA).",
+    "reviewed": false
+  },
+  {
+    "id": "ml-b2",
+    "skill": "Machine Learning",
+    "difficulty": "BASIC",
+    "prompt": "Why do we split a dataset into training and test sets?",
+    "options": [
+      "To evaluate how well the model generalizes to unseen data rather than memorizing the training examples",
+      "To make the CSV file smaller",
+      "Because algorithms cannot train on more than 80% of rows",
+      "To remove missing values automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Testing on held-out data measures generalization and reveals overfitting.",
+    "reviewed": false
+  },
+  {
+    "id": "ml-b3",
+    "skill": "Machine Learning",
+    "difficulty": "BASIC",
+    "prompt": "What is overfitting?",
+    "options": [
+      "When a model fits noise in the training data very closely and performs poorly on unseen test data",
+      "When a model is too simple to capture basic patterns in either train or test data",
+      "When training stops before the first epoch",
+      "When two features have the same units"
+    ],
+    "correctIndex": 0,
+    "explanation": "Overfitting shows low training error but high validation/test error due to memorizing training noise.",
+    "reviewed": false
+  },
+  {
+    "id": "ml-b4",
+    "skill": "Machine Learning",
+    "difficulty": "BASIC",
+    "prompt": "Which task is an example of classification rather than regression?",
+    "options": [
+      "Predicting whether an email is spam or not spam",
+      "Predicting tomorrow's temperature in Celsius",
+      "Predicting a house's selling price in dollars",
+      "Predicting monthly electricity usage in kWh"
+    ],
+    "correctIndex": 0,
+    "explanation": "Classification predicts discrete categories (spam vs. not spam), while regression predicts continuous numeric values.",
+    "reviewed": false
+  },
+  {
+    "id": "ml-i1",
+    "skill": "Machine Learning",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why can accuracy be misleading on an imbalanced dataset (e.g. 99% negative, 1% positive)?",
+    "options": [
+      "A dummy model predicting all negatives gets 99% accuracy while missing 100% of positive cases; Precision/Recall/F1 are more informative",
+      "Because accuracy cannot be computed for binary classification",
+      "Because accuracy ignores true negatives",
+      "Imbalanced datasets always cause division by zero"
+    ],
+    "correctIndex": 0,
+    "explanation": "With skewed classes, F1-score, Precision-Recall, or ROC-AUC reflect minority-class performance far better than raw accuracy.",
+    "reviewed": false
+  },
+  {
+    "id": "ml-i2",
+    "skill": "Machine Learning",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why must feature scaling (e.g. `StandardScaler`) be fit ONLY on the training set before transforming the test set?",
+    "options": [
+      "Fitting on the full dataset leaks test-set statistics (mean/variance) into training, inflating evaluation scores",
+      "Because `StandardScaler` crashes on test arrays",
+      "To convert categorical strings into integers",
+      "Because test sets always have different column counts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data leakage occurs whenever information from the test set influences preprocessing or model training.",
+    "reviewed": false
+  },
+  {
+    "id": "ml-i3",
+    "skill": "Machine Learning",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the purpose of k-fold cross-validation?",
+    "options": [
+      "To estimate model performance more reliably across k different train/validation splits without touching the final test set",
+      "To increase the dataset size k times",
+      "To train k completely unrelated models for deployment",
+      "To eliminate the need for feature engineering"
+    ],
+    "correctIndex": 0,
+    "explanation": "k-fold CV averages validation metrics across k folds, reducing variance from a single lucky or unlucky split.",
+    "reviewed": false
+  },
+  {
+    "id": "ml-i4",
+    "skill": "Machine Learning",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does L2 regularization (Ridge) do during model training?",
+    "options": [
+      "Adds a penalty proportional to the square of weights to discourage overly large coefficients and reduce overfitting",
+      "Deletes half the training rows randomly",
+      "Forces all weights to become positive integers",
+      "Converts a linear model into a decision tree"
+    ],
+    "correctIndex": 0,
+    "explanation": "Penalizing large weights keeps the model smoother and less sensitive to noise in individual features.",
+    "reviewed": false
+  },
+
+  {
+    "id": "pd-b1",
+    "skill": "Pandas",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between a Pandas `Series` and a `DataFrame`?",
+    "options": [
+      "A `Series` is a 1D labeled array, while a `DataFrame` is a 2D labeled table of columns",
+      "A `Series` can only store strings",
+      "A `DataFrame` has no row index",
+      "They are identical objects"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each column of a DataFrame is a Series sharing a common index.",
+    "reviewed": false
+  },
+  {
+    "id": "pd-b2",
+    "skill": "Pandas",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `.loc` and `.iloc` in Pandas?",
+    "options": [
+      "`.loc` selects by label/index name, while `.iloc` selects by 0-based integer position",
+      "`.loc` selects columns only; `.iloc` selects rows only",
+      "`.iloc` mutates the DataFrame while `.loc` returns a copy",
+      "They behave identically in all cases"
+    ],
+    "correctIndex": 0,
+    "explanation": "loc is label-based (inclusive slicing), whereas iloc is integer-position-based (exclusive end).",
+    "reviewed": false
+  },
+  {
+    "id": "pd-b3",
+    "skill": "Pandas",
+    "difficulty": "BASIC",
+    "prompt": "What does `df.dropna(subset=['age'])` do?",
+    "options": [
+      "Drops rows where the `age` column is missing (NaN)",
+      "Drops the entire `age` column",
+      "Replaces missing `age` values with 0",
+      "Sorts the DataFrame by `age`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Passing `subset` restricts dropna to checking NaNs only in the listed column(s).",
+    "reviewed": false
+  },
+  {
+    "id": "pd-b4",
+    "skill": "Pandas",
+    "difficulty": "BASIC",
+    "prompt": "How do you compute the average `score` for each `department` in a DataFrame `df`?",
+    "options": [
+      "`df.groupby('department')['score'].mean()`",
+      "`df.sort_values('department').sum()`",
+      "`df['score'].value_counts()`",
+      "`df.pivot('score')`"
+    ],
+    "correctIndex": 0,
+    "explanation": "groupby('department') partitions rows by department so .mean() aggregates each group's score.",
+    "reviewed": false
+  },
+  {
+    "id": "pd-i1",
+    "skill": "Pandas",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why are vectorized Pandas/NumPy operations much faster than iterating with `df.iterrows()`?",
+    "options": [
+      "Vectorized operations run in compiled C loops over contiguous arrays without Python-level row overhead",
+      "`iterrows()` writes each row to disk",
+      "Vectorized operations skip NaN checks",
+      "`iterrows()` runs across a network socket"
+    ],
+    "correctIndex": 0,
+    "explanation": "iterrows() creates a new Series object per row in Python, which is orders of magnitude slower than vectorized column operations.",
+    "reviewed": false
+  },
+  {
+    "id": "pd-i2",
+    "skill": "Pandas",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What causes Pandas' `SettingWithCopyWarning`?",
+    "options": [
+      "Chained indexing like `df[df['x'] > 0]['y'] = 1` where Pandas cannot guarantee whether you modify a view or a copy",
+      "Reading a CSV larger than 10 MB",
+      "Using `.groupby()` with multiple columns",
+      "Calling `.head()` twice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using single-step `.loc[mask, 'y'] = 1` avoids chained indexing and guarantees the original DataFrame is updated cleanly.",
+    "reviewed": false
+  },
+  {
+    "id": "pd-i3",
+    "skill": "Pandas",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "In `pd.merge(left, right, on='id', how='left')`, what happens to rows in `left` with no match in `right`?",
+    "options": [
+      "They are kept, with `NaN` filled in for `right`'s columns",
+      "They are dropped from the result",
+      "An error is raised immediately",
+      "They are duplicated twice"
+    ],
+    "correctIndex": 0,
+    "explanation": "A left merge preserves all keys from the left DataFrame, just like a SQL LEFT JOIN.",
+    "reviewed": false
+  },
+  {
+    "id": "pd-i4",
+    "skill": "Pandas",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why does converting a repeated string column to `category` dtype reduce memory usage?",
+    "options": [
+      "It stores unique string labels once and represents rows as compact integer codes",
+      "It deletes duplicate rows automatically",
+      "It truncates strings to 8 characters",
+      "It moves the column out of RAM onto disk"
+    ],
+    "correctIndex": 0,
+    "explanation": "Categorical encoding replaces repeated Python string objects with small integer indices referencing a dictionary of categories.",
+    "reviewed": false
+  },
+
+  {
+    "id": "rest-b1",
+    "skill": "REST APIs",
+    "difficulty": "BASIC",
+    "prompt": "Which HTTP status code indicates a resource was successfully created by a `POST` request?",
+    "options": [
+      "201 Created",
+      "200 Found",
+      "301 Moved Permanently",
+      "404 Not Found"
+    ],
+    "correctIndex": 0,
+    "explanation": "201 Created signals that a new resource was created; 200 OK is for general success and 204 for success with no body.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-b2",
+    "skill": "REST APIs",
+    "difficulty": "BASIC",
+    "prompt": "What is the semantic difference between `401 Unauthorized` and `403 Forbidden`?",
+    "options": [
+      "`401` means authentication is missing or invalid; `403` means the user is authenticated but lacks permission",
+      "`401` is for server crashes; `403` is for missing URLs",
+      "`403` redirects to `/login` automatically",
+      "They mean the exact same thing"
+    ],
+    "correctIndex": 0,
+    "explanation": "401 = who are you? (unauthenticated); 403 = I know who you are, but you aren't allowed.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-b3",
+    "skill": "REST APIs",
+    "difficulty": "BASIC",
+    "prompt": "Why should `GET` requests never modify server state (such as deleting a record)?",
+    "options": [
+      "`GET` is defined as safe and idempotent; browsers, caches, and prefetchers may trigger `GET` requests automatically",
+      "Because `GET` requests cannot carry URL parameters",
+      "Because `GET` requests always return XML",
+      "Because HTTPS blocks `GET` requests with cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mutating state on GET can cause accidental deletions from link prefetchers or crawlers; use POST/PATCH/DELETE instead.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-b4",
+    "skill": "REST APIs",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `PUT` and `PATCH`?",
+    "options": [
+      "`PUT` replaces the entire resource representation, while `PATCH` applies a partial update",
+      "`PATCH` is only for deleting fields",
+      "`PUT` cannot include a JSON body",
+      "`PATCH` is only used for file uploads"
+    ],
+    "correctIndex": 0,
+    "explanation": "PATCH sends only the fields to modify, whereas PUT replaces the full resource.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-i1",
+    "skill": "REST APIs",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does it mean for an HTTP method like `DELETE /api/items/42` to be idempotent?",
+    "options": [
+      "Making the same request multiple times leaves the server in the same final state as making it once",
+      "The request executes in O(1) time",
+      "The response body is always identical bytes",
+      "It requires no authentication header"
+    ],
+    "correctIndex": 0,
+    "explanation": "Idempotency means repeated identical requests (e.g. retries after a network timeout) produce the same server state.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-i2",
+    "skill": "REST APIs",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why is cursor-based pagination often preferred over `OFFSET` pagination on large, frequently updated tables?",
+    "options": [
+      "`OFFSET` degrades linearly on deep pages and can skip or duplicate rows when new items are inserted",
+      "SQL databases do not support `OFFSET` above 100",
+      "Cursor pagination returns all rows in one response",
+      "`OFFSET` cannot be combined with `ORDER BY`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cursor (keyset) pagination uses an indexed column boundary, staying O(log n) and avoiding duplicate/skipped items on live feeds.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-i3",
+    "skill": "REST APIs",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "When a client exceeds a rate limit on a REST API, which status code should the server return?",
+    "options": [
+      "429 Too Many Requests",
+      "404 Not Found",
+      "500 Internal Server Error",
+      "202 Accepted"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTP 429 Too Many Requests (often with a Retry-After header) signals rate limiting clearly.",
+    "reviewed": false
+  },
+  {
+    "id": "rest-i4",
+    "skill": "REST APIs",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why must authorization checks (ownership) always happen on the server API route even if the UI hides buttons?",
+    "options": [
+      "Anyone can call API endpoints directly with curl or modified requests, bypassing client-side UI checks",
+      "Because client-side JavaScript cannot read session cookies",
+      "To improve CSS rendering speed",
+      "Because browsers block `PATCH` requests otherwise"
+    ],
+    "correctIndex": 0,
+    "explanation": "Client UI is untrusted; every endpoint must verify session identity and resource ownership on the server.",
+    "reviewed": false
+  },
+
+  {
+    "id": "docker-b1",
+    "skill": "Docker",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between a Docker image and a Docker container?",
+    "options": [
+      "An image is an immutable read-only template; a container is a running instance of that image",
+      "A container is stored in Git; an image runs in the browser",
+      "Images can only run on Windows",
+      "They are two names for the same thing"
+    ],
+    "correctIndex": 0,
+    "explanation": "You build an image once from a Dockerfile and run one or more isolated container instances from it.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-b2",
+    "skill": "Docker",
+    "difficulty": "BASIC",
+    "prompt": "What is the purpose of a `Dockerfile`?",
+    "options": [
+      "A script of instructions specifying the base image, dependencies, and startup command to build a Docker image",
+      "A runtime log file generated by containers",
+      "A replacement for `package.json`",
+      "A network firewall configuration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Docker reads the Dockerfile step by step to assemble image layers reproducibly.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-b3",
+    "skill": "Docker",
+    "difficulty": "BASIC",
+    "prompt": "Why do we use `.dockerignore`?",
+    "options": [
+      "To exclude large or sensitive local files (like `node_modules` and `.env`) from the build context",
+      "To stop Docker from starting on boot",
+      "To delete old containers automatically",
+      "To disable port forwarding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Excluding node_modules and secrets speeds up builds and prevents baking credentials into image layers.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-b4",
+    "skill": "Docker",
+    "difficulty": "BASIC",
+    "prompt": "What does `-p 8080:3000` do in `docker run -p 8080:3000 myapp`?",
+    "options": [
+      "Maps port 8080 on the host machine to port 3000 inside the container",
+      "Runs 8080 containers on port 3000",
+      "Blocks all traffic on port 3000",
+      "Limits container memory to 3000 MB"
+    ],
+    "correctIndex": 0,
+    "explanation": "The format is `-p hostPort:containerPort`, exposing the container's internal port to the host.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-i1",
+    "skill": "Docker",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should you copy `package.json` and run `npm ci` BEFORE `COPY . .` in a Node Dockerfile?",
+    "options": [
+      "So Docker caches the dependency layer and only reinstalls packages when `package.json`/lockfile actually change",
+      "Because `COPY . .` deletes `package.json`",
+      "Because `npm ci` cannot run after source code is copied",
+      "To reduce the number of CPU cores used"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ordering stable steps before frequently changing source files maximizes Docker layer cache hits.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-i2",
+    "skill": "Docker",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the benefit of a multi-stage Docker build?",
+    "options": [
+      "You compile/build in a larger builder stage and copy only runtime artifacts into a slim final image",
+      "It runs two containers on the same port",
+      "It automatically deploys to AWS and GCP simultaneously",
+      "It eliminates the need for a base image"
+    ],
+    "correctIndex": 0,
+    "explanation": "Multi-stage builds keep build toolchains and devDependencies out of the production image, shrinking size and attack surface.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-i3",
+    "skill": "Docker",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why are Docker volumes needed for a containerized database?",
+    "options": [
+      "A container's writable layer is ephemeral and lost when removed; volumes persist data outside the container lifecycle",
+      "Databases cannot write to container memory",
+      "Volumes automatically replicate data across continents",
+      "Volumes encrypt SQL queries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mounting a volume preserves database files across container restarts and image upgrades.",
+    "reviewed": false
+  },
+  {
+    "id": "docker-i4",
+    "skill": "Docker",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "In Docker Compose, how does one service (e.g. `web`) connect to another service (e.g. `db`)?",
+    "options": [
+      "By using the service name (`db`) as the hostname on Compose's shared bridge network",
+      "By connecting to `localhost` inside the `web` container",
+      "By reading `/etc/passwd`",
+      "Only through a public internet IP"
+    ],
+    "correctIndex": 0,
+    "explanation": "Docker Compose provides internal DNS resolution where each service name resolves to its container on the default network.",
+    "reviewed": false
+  },
+
+  {
+    "id": "linux-b1",
+    "skill": "Linux",
+    "difficulty": "BASIC",
+    "prompt": "What does `chmod 755 script.sh` set on a file?",
+    "options": [
+      "Owner can read/write/execute (7); group and others can read/execute (5)",
+      "Everyone can read, write, and execute",
+      "Only root can read the file",
+      "The file is hidden from `ls`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Octal permissions map r=4, w=2, x=1: 7 (4+2+1) for owner, 5 (4+1) for group and others.",
+    "reviewed": false
+  },
+  {
+    "id": "linux-b2",
+    "skill": "Linux",
+    "difficulty": "BASIC",
+    "prompt": "What does the pipe operator `|` do in `cat app.log | grep ERROR`?",
+    "options": [
+      "Sends the standard output of `cat app.log` as standard input to `grep ERROR`",
+      "Runs both commands only if the first fails",
+      "Overwrites `app.log` with the word `ERROR`",
+      "Runs `grep` in the background"
+    ],
+    "correctIndex": 0,
+    "explanation": "A pipe chains commands together by connecting stdout of the left command to stdin of the right command.",
+    "reviewed": false
+  },
+  {
+    "id": "linux-b3",
+    "skill": "Linux",
+    "difficulty": "BASIC",
+    "prompt": "What is the difference between `>` and `>>` when redirecting output to a file?",
+    "options": [
+      "`>` overwrites the file; `>>` appends to the end of the file",
+      "`>>` overwrites the file; `>` appends",
+      "`>` redirects errors only",
+      "They behave identically"
+    ],
+    "correctIndex": 0,
+    "explanation": "`>` truncates and writes from the start, whereas `>>` preserves existing content and appends new output.",
+    "reviewed": false
+  },
+  {
+    "id": "linux-b4",
+    "skill": "Linux",
+    "difficulty": "BASIC",
+    "prompt": "Which command searches recursively for a text pattern inside files in a directory?",
+    "options": [
+      "`grep -rn 'pattern' .`",
+      "`chmod -R 'pattern' .`",
+      "`pwd 'pattern'`",
+      "`mkdir -p 'pattern'`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`grep -rn` searches recursively (`-r`) and prints matching line numbers (`-n`).",
+    "reviewed": false
+  },
+  {
+    "id": "linux-i1",
+    "skill": "Linux",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the difference between `SIGTERM` (15) and `SIGKILL` (9) when stopping a process?",
+    "options": [
+      "`SIGTERM` asks the process to shut down gracefully (allowing cleanup); `SIGKILL` terminates it immediately without cleanup",
+      "`SIGKILL` allows the process to save open files first",
+      "`SIGTERM` pauses the process instead of stopping it",
+      "They are identical signals"
+    ],
+    "correctIndex": 0,
+    "explanation": "Processes can catch SIGTERM to flush logs and close DB connections; SIGKILL cannot be caught or ignored by the process.",
+    "reviewed": false
+  },
+  {
+    "id": "linux-i2",
+    "skill": "Linux",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "How can you check which process is currently listening on TCP port 3000 in Linux?",
+    "options": [
+      "`ss -tulpn | grep 3000` (or `lsof -i :3000`)",
+      "`df -h 3000`",
+      "`chmod 3000`",
+      "`cat /proc/3000`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`ss -tulpn` and `lsof -i :port` inspect active listening sockets and their owning PIDs.",
+    "reviewed": false
+  },
+  {
+    "id": "linux-i3",
+    "skill": "Linux",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `2>&1` mean in `command > out.log 2>&1`?",
+    "options": [
+      "Redirects standard error (fd 2) to the same destination as standard output (fd 1)",
+      "Runs the command twice",
+      "Deletes lines 1 and 2 from `out.log`",
+      "Runs the command with root privileges"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sending stderr (2) to stdout (1) captures both normal output and error messages into `out.log`.",
+    "reviewed": false
+  },
+  {
+    "id": "linux-i4",
+    "skill": "Linux",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why does `&&` differ from `;` when chaining two shell commands (`cmd1 && cmd2`)?",
+    "options": [
+      "`&&` runs `cmd2` only if `cmd1` exits with status 0 (success); `;` runs `cmd2` regardless",
+      "`&&` runs both commands in parallel",
+      "`;` stops if `cmd1` fails",
+      "`&&` redirects output from `cmd1` into `cmd2`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Short-circuit `&&` prevents subsequent build/deploy steps from running if an earlier step failed.",
+    "reviewed": false
+  },
+
+  {
+    "id": "flask-b1",
+    "skill": "Flask",
+    "difficulty": "BASIC",
+    "prompt": "How do you restrict a Flask route to handle only `POST` requests?",
+    "options": [
+      "`@app.route('/items', methods=['POST'])`",
+      "`@app.route('/items', allow='POST')`",
+      "`@app.post_only('/items')`",
+      "Flask routes accept `POST` only by default"
+    ],
+    "correctIndex": 0,
+    "explanation": "By default Flask routes allow only GET; passing `methods=['POST']` (or `@app.post`) restricts it to POST.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-b2",
+    "skill": "Flask",
+    "difficulty": "BASIC",
+    "prompt": "How do you read a JSON request body inside a Flask route?",
+    "options": [
+      "`request.get_json()`",
+      "`request.args.body()`",
+      "`session.json()`",
+      "`app.read_body()`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`flask.request.get_json()` parses the incoming JSON payload into a Python dict/list.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-b3",
+    "skill": "Flask",
+    "difficulty": "BASIC",
+    "prompt": "Why should `debug=True` NEVER be enabled on a publicly deployed Flask production server?",
+    "options": [
+      "The interactive Werkzeug debugger can expose stack traces and allow arbitrary code execution if reachable",
+      "It disables all CSS files",
+      "It turns off database migrations",
+      "It forces Flask to use port 80"
+    ],
+    "correctIndex": 0,
+    "explanation": "Debug mode exposes tracebacks and an interactive console; production should run behind a WSGI server like Gunicorn with debug off.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-b4",
+    "skill": "Flask",
+    "difficulty": "BASIC",
+    "prompt": "What does `jsonify(data)` do in Flask?",
+    "options": [
+      "Serializes `data` to JSON and returns a Response with `Content-Type: application/json`",
+      "Saves `data` into a `.json` file on disk",
+      "Validates `data` against a SQL schema",
+      "Encrypts the response body"
+    ],
+    "correctIndex": 0,
+    "explanation": "jsonify creates a proper HTTP JSON response with the correct MIME header.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-i1",
+    "skill": "Flask",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why are Flask Blueprints used in medium-to-large applications?",
+    "options": [
+      "To organize routes, templates, and handlers into modular, reusable components instead of one giant `app.py`",
+      "To compile Python into JavaScript",
+      "To automatically generate SQL tables",
+      "To replace virtual environments"
+    ],
+    "correctIndex": 0,
+    "explanation": "Blueprints let you split endpoints by feature (e.g. auth, experiences) and register them onto the app factory.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-i2",
+    "skill": "Flask",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the Application Factory pattern (`create_app()`) in Flask?",
+    "options": [
+      "Creating and configuring the Flask `app` inside a function so you can spin up separate instances for dev, prod, and testing",
+      "Using a factory to generate HTML forms",
+      "Running Flask without any routes",
+      "Auto-scaling containers on Kubernetes"
+    ],
+    "correctIndex": 0,
+    "explanation": "create_app(test_config) avoids global state issues and makes isolated unit/integration testing clean.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-i3",
+    "skill": "Flask",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should you use `gunicorn` (or `waitress`) instead of `app.run()` in production?",
+    "options": [
+      "Flask's built-in server is single-process and meant for development only, whereas WSGI servers handle concurrent workers safely",
+      "`app.run()` does not support HTTPS or JSON",
+      "`gunicorn` converts Flask into Django",
+      "`app.run()` deletes environment variables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Production WSGI servers manage multiple worker processes, timeouts, and request buffering reliably.",
+    "reviewed": false
+  },
+  {
+    "id": "flask-i4",
+    "skill": "Flask",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What is the difference between `flask.g` and `flask.session`?",
+    "options": [
+      "`g` stores temporary data for a single request lifecycle; `session` persists signed user data across requests in a cookie",
+      "`g` is shared across all users permanently",
+      "`session` is cleared after every single function call",
+      "They are identical dictionaries"
+    ],
+    "correctIndex": 0,
+    "explanation": "`g` is scoped to one request context (e.g. current DB connection), while `session` persists per user across requests.",
+    "reviewed": false
+  },
+
+  {
+    "id": "dj-b1",
+    "skill": "Django",
+    "difficulty": "BASIC",
+    "prompt": "What does Django's MVT architecture stand for?",
+    "options": [
+      "Model, View, Template",
+      "Module, Variable, Table",
+      "Model, Validator, Trigger",
+      "Migration, View, Token"
+    ],
+    "correctIndex": 0,
+    "explanation": "Models define data/ORM, Views handle request logic, and Templates render HTML.",
+    "reviewed": false
+  },
+  {
+    "id": "dj-b2",
+    "skill": "Django",
+    "difficulty": "BASIC",
+    "prompt": "What is the two-step workflow when you change a Django model in `models.py`?",
+    "options": [
+      "Run `makemigrations` to create the migration file, then `migrate` to apply it to the database",
+      "Run `collectstatic` then `runserver`",
+      "Restart the database server manually",
+      "Edit `settings.py` to list every column"
+    ],
+    "correctIndex": 0,
+    "explanation": "makemigrations records schema changes as Python migration files, and migrate executes them against the DB.",
+    "reviewed": false
+  },
+  {
+    "id": "dj-b3",
+    "skill": "Django",
+    "difficulty": "BASIC",
+    "prompt": "Why does Django require `{% csrf_token %}` inside HTML `POST` forms?",
+    "options": [
+      "To protect against Cross-Site Request Forgery by verifying the submission came from your own rendered form",
+      "To encrypt the user's password on the client",
+      "To speed up template rendering",
+      "To allow `GET` forms to upload files"
+    ],
+    "correctIndex": 0,
+    "explanation": "CsrfViewMiddleware rejects state-changing POST requests lacking a valid per-session CSRF token.",
+    "reviewed": false
+  },
+  {
+    "id": "dj-b4",
+    "skill": "Django",
+    "difficulty": "BASIC",
+    "prompt": "What does `Model.objects.filter(published=True)` return in Django ORM?",
+    "options": [
+      "A lazy `QuerySet` containing all matching instances (which can be chained before hitting the database)",
+      "A single model instance or raises `DoesNotExist`",
+      "A raw SQL string only",
+      "A Python `set` of primary keys"
+    ],
+    "correctIndex": 0,
+    "explanation": "filter() returns a lazy QuerySet (unlike get(), which executes immediately and expects exactly one row).",
+    "reviewed": false
+  },
+  {
+    "id": "dj-i1",
+    "skill": "Django",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "How do `select_related` and `prefetch_related` solve N+1 queries in Django ORM?",
+    "options": [
+      "`select_related` performs a SQL JOIN for single-valued relations (ForeignKey); `prefetch_related` runs a separate batch query for many-valued relations",
+      "Both delete unused foreign keys",
+      "`select_related` caches queries in Redis automatically",
+      "They disable database transactions"
+    ],
+    "correctIndex": 0,
+    "explanation": "select_related joins ForeignKey/OneToOne in 1 query, while prefetch_related fetches ManyToMany/reverse FKs in a second query and joins in Python.",
+    "reviewed": false
+  },
+  {
+    "id": "dj-i2",
+    "skill": "Django",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why should `ALLOWED_HOSTS` be configured explicitly when `DEBUG = False` in Django?",
+    "options": [
+      "Django blocks requests whose `Host` header is not in `ALLOWED_HOSTS` to prevent HTTP Host header attacks",
+      "It lists which users can log into `/admin`",
+      "It sets the database connection pool size",
+      "It enables CORS for all domains"
+    ],
+    "correctIndex": 0,
+    "explanation": "With DEBUG=False, Django refuses to serve requests unless the incoming Host matches ALLOWED_HOSTS.",
+    "reviewed": false
+  },
+  {
+    "id": "dj-i3",
+    "skill": "Django",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "Why is `F('views') + 1` preferred over `obj.views += 1; obj.save()` for incrementing a counter?",
+    "options": [
+      "`F()` performs the increment atomically in SQL (`views = views + 1`), preventing race conditions under concurrent requests",
+      "`F()` formats the number with commas",
+      "`obj.views += 1` raises a TypeError in Django",
+      "`F()` skips database validation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reading into Python and writing back loses concurrent increments; `F()` executes the arithmetic directly inside the DB update.",
+    "reviewed": false
+  },
+  {
+    "id": "dj-i4",
+    "skill": "Django",
+    "difficulty": "INTERMEDIATE",
+    "prompt": "What does `@transaction.atomic` guarantee in a Django view or service function?",
+    "options": [
+      "All database writes inside the block commit together, or all are rolled back if an exception is raised",
+      "The view runs asynchronously without blocking",
+      "Only one user can access the website at a time",
+      "Migrations run automatically before the view"
+    ],
+    "correctIndex": 0,
+    "explanation": "transaction.atomic wraps the block in a database transaction, preserving data consistency on partial failures.",
+    "reviewed": false
+  }
+]

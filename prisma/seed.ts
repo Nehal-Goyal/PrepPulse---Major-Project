@@ -237,9 +237,18 @@ async function seedDemoUserAndExperiences() {
   console.log(`Seeded demo user (${demoEmail}) and ${samples.length} sample experiences.`);
 }
 
+async function verifyQuestionBank() {
+  const questionsPath = path.join(process.cwd(), "data", "questions.json");
+  const raw = fs.readFileSync(questionsPath, "utf8");
+  const questions = JSON.parse(raw) as Array<{ skill: string }>;
+  const skillCount = new Set(questions.map((q) => q.skill)).size;
+  console.log(`Verified question bank: ${questions.length} questions across ${skillCount} skills.`);
+}
+
 async function main() {
   await seedSkills();
   await seedDemoUserAndExperiences();
+  await verifyQuestionBank();
 }
 
 main()
