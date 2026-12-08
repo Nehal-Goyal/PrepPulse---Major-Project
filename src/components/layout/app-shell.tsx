@@ -10,6 +10,8 @@ import {
   CheckCircle2,
   Briefcase,
   Award,
+  Info,
+  Mail,
   User,
   Settings,
   LogOut,
@@ -35,6 +37,8 @@ const primaryNav: NavItem[] = [
   { label: "Skills", href: "/skills", icon: Award },
   { label: "Gaps", href: "/gaps", icon: TrendingDown },
   { label: "Profile", href: "/profile", icon: User },
+  { label: "About", href: "/about", icon: Info },
+  { label: "Contact", href: "/contact", icon: Mail },
 ];
 
 interface AppShellProps {
