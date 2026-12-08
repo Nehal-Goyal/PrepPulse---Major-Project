@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { validatePassword } from "@/lib/auth/password";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const signupSchema = z
   .object({
@@ -34,6 +35,15 @@ const signupSchema = z
   });
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  const rl = checkRateLimit(`signup:${ip}`, 10, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many signup attempts. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = await request.json();
     const parsed = signupSchema.safeParse(body);

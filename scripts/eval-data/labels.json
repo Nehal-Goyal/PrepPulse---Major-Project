@@ -1,0 +1,44 @@
+{
+  "resume-standard.txt": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "SQL",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Tailwind CSS",
+    "REST APIs",
+    "PostgreSQL",
+    "Prisma",
+    "Docker",
+    "Git",
+    "GitHub",
+    "SQLite",
+    "FastAPI",
+    "Pytest"
+  ],
+  "resume-data-ml.txt": [
+    "Python",
+    "Machine Learning",
+    "Pandas",
+    "NumPy",
+    "Scikit-learn",
+    "Flask",
+    "Docker",
+    "Linux",
+    "XGBoost",
+    "REST APIs",
+    "SQL"
+  ],
+  "resume-no-headings.txt": [
+    "Java",
+    "Spring Boot",
+    "React",
+    "MySQL",
+    "Git",
+    "JWT",
+    "REST APIs",
+    "JUnit"
+  ]
+}

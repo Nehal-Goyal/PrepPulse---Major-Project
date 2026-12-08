@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { parseResumeText } from "@/lib/parser";
 import { extractTextFromBuffer } from "@/lib/parser/extract-text";
 import { getResumeBucket, uploadUserStorageFile } from "@/lib/supabase";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   ALLOWED_RESUME_MIME_TYPES,
   MAX_RESUME_FILE_BYTES,
@@ -19,6 +20,14 @@ export async function GET() {
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const rl = checkRateLimit(`resume-upload:${session.user.id}`, 15, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many resume uploads. Please wait a few minutes." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
   }
 
   const resumes = await prisma.resume.findMany({
@@ -39,6 +48,14 @@ export async function POST(request: Request) {
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const rl = checkRateLimit(`resume-upload:${session.user.id}`, 15, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many resume uploads. Please wait a few minutes." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
   }
 
   try {

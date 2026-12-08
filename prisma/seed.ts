@@ -15,6 +15,16 @@ interface RawSkill {
   aliases: string[];
 }
 
+interface BankQuestion {
+  id: string;
+  skill: string;
+  difficulty: "BASIC" | "INTERMEDIATE";
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 interface SampleExperienceSeed {
   id: string;
   type: ExperienceType;
@@ -45,7 +55,7 @@ async function seedSkills() {
   console.log(`Seeded ${skills.length} skills (duplicates skipped).`);
 }
 
-async function seedDemoUserAndExperiences() {
+async function seedDemoUserAndData() {
   const demoEmail = "demo@prepulse.dev";
   const passwordHash = await bcrypt.hash("Demo@1234", 12);
 
@@ -223,18 +233,209 @@ async function seedDemoUserAndExperiences() {
     });
   }
 
+  // Also ensure extra resume skills exist on UserSkill
+  const resumeSkillNames = [
+    "Python",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "Git",
+    "SQL",
+    "Flask",
+    "Pandas",
+    "REST APIs",
+    "Linux",
+  ];
+  for (const name of resumeSkillNames) {
+    const id = skillByName.get(name.toLowerCase());
+    if (id) userSkillIds.add(id);
+  }
+
   if (userSkillIds.size > 0) {
     await prisma.userSkill.createMany({
       data: Array.from(userSkillIds).map((skillId) => ({
         userId: demoUser.id,
         skillId,
-        source: "MANUAL",
+        source: "RESUME",
       })),
       skipDuplicates: true,
     });
   }
 
-  console.log(`Seeded demo user (${demoEmail}) and ${samples.length} sample experiences.`);
+  // Seed confirmed Resume + Claims (including one unmatched project claim for demo)
+  const resumeClaimsData = [
+    ...resumeSkillNames.map((name) => ({
+      claimType: "SKILL" as const,
+      text: JSON.stringify({
+        title: name,
+        description: "Technical Skills",
+        techSkills: [],
+        section: "Skills",
+        count: 2,
+      }),
+      skillId: skillByName.get(name.toLowerCase()) ?? null,
+    })),
+    {
+      claimType: "PROJECT" as const,
+      text: JSON.stringify({
+        title: "Campus Queue & Lab Slot Booking System",
+        description: "Built conflict-free lab slot reservation APIs with Next.js and Prisma ORM.",
+        techSkills: ["Next.js", "TypeScript", "PostgreSQL"],
+      }),
+      skillId: null,
+    },
+    {
+      claimType: "PROJECT" as const,
+      text: JSON.stringify({
+        title: "Realtime Markdown Notes Sync",
+        description: "Collaborative browser notes editor with offline sync and conflict resolution.",
+        techSkills: ["React", "Node.js", "WebSockets"],
+      }),
+      skillId: null,
+    },
+    {
+      claimType: "INTERNSHIP" as const,
+      text: JSON.stringify({
+        title: "Backend Engineering Intern - FinEdge Analytics",
+        description: "Refactored FastAPI reporting endpoints and containerized services with Docker.",
+        techSkills: ["Python", "Docker", "PostgreSQL"],
+      }),
+      skillId: null,
+    },
+  ];
+
+  await prisma.resume.upsert({
+    where: { id: "seed-resume-1" },
+    update: {
+      userId: demoUser.id,
+      fileUrl: "sample/sample-resume.pdf",
+      rawText: "[REDACTED_EMAIL] | [REDACTED_PHONE]\nTECHNICAL SKILLS: Python, TypeScript, React, Next.js, Node.js, PostgreSQL, Docker, Git, SQL, Flask, Pandas, REST APIs, Linux",
+      status: "CONFIRMED",
+      claims: {
+        deleteMany: {},
+        create: resumeClaimsData,
+      },
+    },
+    create: {
+      id: "seed-resume-1",
+      userId: demoUser.id,
+      fileUrl: "sample/sample-resume.pdf",
+      rawText: "[REDACTED_EMAIL] | [REDACTED_PHONE]\nTECHNICAL SKILLS: Python, TypeScript, React, Next.js, Node.js, PostgreSQL, Docker, Git, SQL, Flask, Pandas, REST APIs, Linux",
+      status: "CONFIRMED",
+      claims: {
+        create: resumeClaimsData,
+      },
+    },
+  });
+
+  // Seed 2 quiz attempts of different quality for /gaps & /dashboard demo
+  const questionsPath = path.join(process.cwd(), "data", "questions.json");
+  const bank: BankQuestion[] = JSON.parse(fs.readFileSync(questionsPath, "utf8"));
+  const pickQuestions = (skills: string[], countPerSkill: number) =>
+    skills.flatMap((sk) =>
+      bank.filter((q) => q.skill === sk).slice(0, countPerSkill)
+    );
+
+  // Attempt 1 (4 days ago, 50% score — 3/6 correct)
+  const quiz1Questions = pickQuestions(["Python", "React", "Docker"], 2);
+  const fourDaysAgo = new Date(Date.now() - 4 * 24 * 60 * 60 * 1000);
+
+  await prisma.quiz.deleteMany({
+    where: { id: { in: ["seed-quiz-1", "seed-quiz-2"] } },
+  });
+
+  const q1 = await prisma.quiz.create({
+    data: {
+      id: "seed-quiz-1",
+      userId: demoUser.id,
+      scopeType: "RESUME",
+      difficulty: "MIXED",
+      createdAt: fourDaysAgo,
+      questions: {
+        create: quiz1Questions.map((item) => ({
+          format: "MCQ",
+          prompt: item.prompt,
+          optionsJson: item.options,
+          correctIndex: item.correctIndex,
+          explanation: item.explanation,
+          skillId: skillByName.get(item.skill.toLowerCase()) ?? null,
+        })),
+      },
+    },
+    include: { questions: { orderBy: { id: "asc" } } },
+  });
+
+  await prisma.attempt.create({
+    data: {
+      quizId: q1.id,
+      startedAt: fourDaysAgo,
+      finishedAt: fourDaysAgo,
+      score: 50,
+      answers: {
+        create: q1.questions.map((ques, idx) => {
+          const isCorrect = idx % 2 === 0;
+          const wrongIdx = ((ques.correctIndex ?? 0) + 1) % 4;
+          return {
+            questionId: ques.id,
+            response: String(isCorrect ? ques.correctIndex : wrongIdx),
+            isCorrect,
+          };
+        }),
+      },
+    },
+  });
+
+  // Attempt 2 (today, 83.3% score — 5/6 correct, Docker still missed once)
+  const quiz2Questions = pickQuestions(["Python", "React", "Docker"], 2);
+  const now = new Date();
+
+  const q2 = await prisma.quiz.create({
+    data: {
+      id: "seed-quiz-2",
+      userId: demoUser.id,
+      scopeType: "RESUME",
+      difficulty: "MIXED",
+      createdAt: now,
+      questions: {
+        create: quiz2Questions.map((item) => ({
+          format: "MCQ",
+          prompt: item.prompt,
+          optionsJson: item.options,
+          correctIndex: item.correctIndex,
+          explanation: item.explanation,
+          skillId: skillByName.get(item.skill.toLowerCase()) ?? null,
+        })),
+      },
+    },
+    include: { questions: { orderBy: { id: "asc" } } },
+  });
+
+  await prisma.attempt.create({
+    data: {
+      quizId: q2.id,
+      startedAt: now,
+      finishedAt: now,
+      score: 83.3,
+      answers: {
+        create: q2.questions.map((ques, idx) => {
+          const isCorrect = idx !== 5; // miss last Docker question
+          const wrongIdx = ((ques.correctIndex ?? 0) + 1) % 4;
+          return {
+            questionId: ques.id,
+            response: String(isCorrect ? ques.correctIndex : wrongIdx),
+            isCorrect,
+          };
+        }),
+      },
+    },
+  });
+
+  console.log(
+    `Seeded demo user (${demoEmail}), ${samples.length} experiences, 1 confirmed resume, and 2 quiz attempts.`
+  );
 }
 
 async function verifyQuestionBank() {
@@ -247,7 +448,7 @@ async function verifyQuestionBank() {
 
 async function main() {
   await seedSkills();
-  await seedDemoUserAndExperiences();
+  await seedDemoUserAndData();
   await verifyQuestionBank();
 }
 

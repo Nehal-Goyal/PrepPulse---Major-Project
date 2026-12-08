@@ -1,0 +1,5 @@
+file,TP,FP,FN,precision,recall,F1
+resume-standard.txt,17,8,0,0.6800,1.0000,0.8095
+resume-data-ml.txt,11,3,0,0.7857,1.0000,0.8800
+resume-no-headings.txt,8,5,0,0.6154,1.0000,0.7619
+AVERAGE,12.00,5.33,0.00,0.6937,1.0000,0.8171

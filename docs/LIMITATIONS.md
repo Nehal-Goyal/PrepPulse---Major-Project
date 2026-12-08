@@ -1,0 +1,9 @@
+# Known Limitations (`PrepPulse`)
+
+1. **No OCR for Scanned / Image-Only PDFs**: Resumes exported as flattened images (such as phone scans or image-only exports) contain no embedded text layer. PrepPulse detects low/empty text extraction (`< 40` characters or `< 8` alphabetic words) and rejects them with a clear message rather than running OCR.
+2. **Multi-Column & Non-Standard Resume Layouts**: Two-column sidebars may interleave text lines during extraction, and creative headings outside common synonyms fall back to the `General` section. The Review screen lets students manually add or edit any missed items.
+3. **Rule-Based Skill Matching Scope**: Skill matching relies on `data/skills.json` (~200 student skills + aliases) with boundary-aware matching and strict `Fuse.js` matching inside the `Skills` section. Very niche tools must be added manually.
+4. **Fixed Question Bank Coverage**: `data/questions.json` covers 20 core CS/web/data skills (8 questions each). Claimed skills outside those 20 are transparently labeled `Not covered yet` instead of generating unverified runtime questions.
+5. **Self-Rated Project Prompts**: Project and internship questions (`SELF_RATED`) rely on honest student self-assessment (`1`, `0.5`, `0`) because there is no runtime LLM grading free-text explanations.
+6. **Heuristic Claim-to-Experience Matching**: Matching resume claims to logged experiences uses title similarity (`Fuse.js` + word overlap) and shared skill overlap; completely renamed projects with different skill tags remain listed as *"Claimed but not documented"* until linked manually.
+7. **In-Memory Rate Limiting**: `src/lib/rate-limit.ts` uses per-instance in-memory sliding windows, which resets on cold starts across serverless instances (sufficient for basic abuse throttling without external Redis).

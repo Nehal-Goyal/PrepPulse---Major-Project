@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { uploadUserStorageFile } from "@/lib/supabase";
+import { checkRateLimit } from "@/lib/rate-limit";
 import {
   ALLOWED_EVIDENCE_MIME_TYPES,
   MAX_EVIDENCE_FILE_BYTES,
@@ -20,6 +21,14 @@ export async function POST(
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const rl = checkRateLimit(`evidence-upload:${session.user.id}`, 30, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many evidence uploads. Please wait a few minutes." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSeconds) } }
+    );
   }
 
   const { id: experienceId } = await context.params;
