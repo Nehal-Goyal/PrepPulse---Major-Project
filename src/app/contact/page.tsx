@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GitBranch, Mail, Users, School } from "lucide-react";
-import { PublicLayout } from "@/components/layout/public-layout";
+import { AdaptiveLayout } from "@/components/layout/adaptive-layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     "Project and team details for PrepPulse, built by B.Tech CSE students at JECRC University, Jaipur.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
   return (
-    <PublicLayout>
+    <AdaptiveLayout>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 space-y-8">
         <div className="space-y-3">
           <Badge variant="default">Contact &amp; Team</Badge>
@@ -88,6 +88,6 @@ export default function ContactPage() {
           </Card>
         </div>
       </div>
-    </PublicLayout>
+    </AdaptiveLayout>
   );
 }

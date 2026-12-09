@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, FileSearch, FolderCheck, Calculator } from "lucide-react";
-import { PublicLayout } from "@/components/layout/public-layout";
+import { AdaptiveLayout } from "@/components/layout/adaptive-layout";
+import { auth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,9 +13,11 @@ export const metadata: Metadata = {
     "Learn how PrepPulse helps students close the gap between resume claims and real interview readiness using transparent, rule-based checks.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const session = await auth();
+
   return (
-    <PublicLayout>
+    <AdaptiveLayout>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 space-y-10">
         <div className="space-y-4">
           <Badge variant="default">About PrepPulse</Badge>
@@ -141,9 +144,9 @@ export default function AboutPage() {
         </Card>
 
         <div className="flex flex-wrap gap-3">
-          <Link href="/signup">
+          <Link href={session?.user ? "/dashboard" : "/signup"}>
             <Button size="lg" className="min-h-[44px]">
-              Get started
+              {session?.user ? "Back to Dashboard" : "Get started"}
             </Button>
           </Link>
           <Link href="/contact">
@@ -153,6 +156,6 @@ export default function AboutPage() {
           </Link>
         </div>
       </div>
-    </PublicLayout>
+    </AdaptiveLayout>
   );
 }
