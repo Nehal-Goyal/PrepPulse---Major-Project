@@ -121,4 +121,46 @@ describe("resume parser", () => {
     expect(parsed.internships.length).toBeGreaterThanOrEqual(1);
     expect(parsed.certifications.length).toBeGreaterThanOrEqual(1);
   });
+
+  it("rejects non-resume documents such as lab files and reports", () => {
+    const labFileText = `
+      JECRC UNIVERSITY
+      WEB DEVELOPMENT USING AI LAB FILE
+      VII Semester
+      Student Name: ________________
+      Roll Number: _________________
+      Instructor Name: _____________
+      Instructions for Preparing the Lab File
+      Experiment 1: Responsive Personal Portfolio Website
+      Technology Used: HTML5, CSS3, JS, Bootstrap, React, Algorithms
+    `;
+    const parsedLab = parseResumeText(labFileText, skillsList);
+    expect(parsedLab.isScanned).toBe(false);
+    expect(parsedLab.isValidResume).toBe(false);
+    expect(parsedLab.rejectionReason).toMatch(/does not appear to be a resume/i);
+    expect(parsedLab.skills).toHaveLength(0);
+
+    const reportText = `
+      MAJOR PROJECT REPORT
+      Table of Contents
+      Chapter 1: Introduction
+      This system uses Next.js, TypeScript, PostgreSQL, and Docker.
+    `;
+    const parsedReport = parseResumeText(reportText, skillsList);
+    expect(parsedReport.isValidResume).toBe(false);
+    expect(parsedReport.skills).toHaveLength(0);
+  });
+
+  it("accepts resumes with Career Objective and Internship sections", () => {
+    const resumeText = `
+      Career Objective
+      Aspiring software engineer seeking an internship in full-stack development.
+      Internship
+      Web Developer Intern — Built REST APIs with Node.js and PostgreSQL.
+    `;
+    const parsed = parseResumeText(resumeText, skillsList);
+    expect(parsed.isValidResume).toBe(true);
+    expect(parsed.sections.Summary).toBeDefined();
+    expect(parsed.sections.Experience).toBeDefined();
+  });
 });

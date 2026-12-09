@@ -1,5 +1,16 @@
 const SECTION_SYNONYMS: Array<{ canonical: string; patterns: string[] }> = [
   {
+    canonical: "Summary",
+    patterns: [
+      "summary",
+      "career objective",
+      "objective",
+      "professional summary",
+      "profile summary",
+      "about me",
+    ],
+  },
+  {
     canonical: "Education",
     patterns: ["education", "academic background", "academics", "qualifications", "academic qualifications"],
   },

@@ -99,6 +99,17 @@ export async function POST(request: Request) {
 
     const parsed = parseResumeText(text);
 
+    if (!parsed.isValidResume) {
+      return NextResponse.json(
+        {
+          error:
+            parsed.rejectionReason ??
+            "This file does not appear to be a resume. Please upload a valid resume.",
+        },
+        { status: 422 }
+      );
+    }
+
     const safeName = sanitizeFilename(file.name);
     const storagePath = `${session.user.id}/resumes/${crypto.randomUUID()}-${safeName}`;
     const storedKey = await uploadUserStorageFile(

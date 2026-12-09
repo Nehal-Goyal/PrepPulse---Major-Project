@@ -21,6 +21,8 @@ export interface ParsedProjectOrExperience {
 export interface ParsedResumeResult {
   redactedText: string;
   isScanned: boolean;
+  isValidResume: boolean;
+  rejectionReason?: string;
   isLowExtraction: boolean;
   sections: Record<string, string>;
   skills: MatchedSkill[];

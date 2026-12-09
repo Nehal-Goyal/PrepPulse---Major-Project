@@ -10,6 +10,7 @@ import {
 import { redactContactInfo } from "./redact";
 import { splitSections } from "./split-sections";
 import type { ParsedResumeResult, SkillDefinition } from "./types";
+import { validateResumeDocument } from "./validate-resume";
 
 const DEFAULT_SKILLS = skillsData as SkillDefinition[];
 
@@ -25,6 +26,9 @@ export function parseResumeText(
     return {
       redactedText,
       isScanned: true,
+      isValidResume: false,
+      rejectionReason:
+        "This PDF appears to be scanned or image-only. Please upload a text-based PDF or DOCX resume.",
       isLowExtraction: true,
       sections: {},
       skills: [],
@@ -36,6 +40,23 @@ export function parseResumeText(
   }
 
   const sections = splitSections(redactedText);
+  const validation = validateResumeDocument(normalized, sections);
+  if (!validation.isValidResume) {
+    return {
+      redactedText,
+      isScanned: false,
+      isValidResume: false,
+      rejectionReason: validation.rejectionReason,
+      isLowExtraction: true,
+      sections,
+      skills: [],
+      projects: [],
+      internships: [],
+      certifications: [],
+      achievements: [],
+    };
+  }
+
   const skills = matchSkills(sections, skillsList);
   const projects = parseProjects(sections.Projects ?? "", skillsList);
   const internships = parseExperience(sections.Experience ?? "", skillsList);
@@ -52,6 +73,7 @@ export function parseResumeText(
   return {
     redactedText,
     isScanned: false,
+    isValidResume: true,
     isLowExtraction: totalExtracted < 3,
     sections,
     skills,
